@@ -84,36 +84,43 @@ def tao_phieu_trinh_bytes(du_lieu):
     header_table.autofit = False
     xoa_vien_bang(header_table)
 
-    header_table.columns[0].width = Mm(78)
-    header_table.columns[1].width = Mm(92)
+        header_table.columns[0].width = Mm(72)
+    header_table.columns[1].width = Mm(98)
 
     c_left = header_table.cell(0, 0)
-    can_le_o(c_left, left=20, right=20)
+    can_le_o(c_left, left=10, right=10)
     p = c_left.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    them_chu(p, "BẢO HIỂM XÃ HỘI TỈNH PHÚ THỌ", size=12)
+    p.paragraph_format.space_after = Pt(2)
+    them_chu(p, "BẢO HIỂM XÃ HỘI TỈNH PHÚ THỌ", size=11.5)
 
     p = c_left.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    them_chu(p, "BẢO HIỂM XÃ HỘI CƠ SỞ PHÙ NINH", bold=True, size=12)
+    p.paragraph_format.space_after = Pt(0)
+    them_chu(p, "BẢO HIỂM XÃ HỘI CƠ SỞ PHÙ NINH", bold=True, size=11.5)
 
     p = c_left.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    them_chu(p, "—————————", bold=True, size=11)
+    p.paragraph_format.space_before = Pt(0)
+    them_chu(p, "—————————", bold=True, size=10)
 
     c_right = header_table.cell(0, 1)
-    can_le_o(c_right, left=20, right=20)
+    can_le_o(c_right, left=10, right=10)
     p = c_right.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    them_chu(p, "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM", bold=True, size=12)
+    p.paragraph_format.space_after = Pt(2)
+    them_chu(p, "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM", bold=True, size=11.5)
 
     p = c_right.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    them_chu(p, "Độc lập - Tự do - Hạnh phúc", bold=True, size=13)
+    p.paragraph_format.space_after = Pt(0)
+    them_chu(p, "Độc lập - Tự do - Hạnh phúc", bold=True, size=12.5)
 
     p = c_right.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    them_chu(p, "———————————————", bold=True, size=11)
+    p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.space_after = Pt(4)
+    them_chu(p, "———————————————", bold=True, size=10)
 
     p = c_right.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
