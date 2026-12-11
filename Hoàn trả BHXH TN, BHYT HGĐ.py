@@ -38,7 +38,7 @@ def ke_vien_bang(table):
         <w:tblBorders {nsdecls("w")}>
             <w:top w:val="single" w:sz="6" w:space="0" w:color="000000"/>
             <w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/>
-            <w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+            <w:bottom w:val="single" w:sz="6" w:space="0" w:color="auto"/>
             <w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/>
             <w:insideH w:val="single" w:sz="6" w:space="0" w:color="000000"/>
             <w:insideV w:val="single" w:sz="6" w:space="0" w:color="000000"/>
@@ -84,7 +84,7 @@ def tao_phieu_trinh_bytes(du_lieu):
     header_table.autofit = False
     xoa_vien_bang(header_table)
 
-        header_table.columns[0].width = Mm(72)
+    header_table.columns[0].width = Mm(72)
     header_table.columns[1].width = Mm(98)
 
     c_left = header_table.cell(0, 0)
