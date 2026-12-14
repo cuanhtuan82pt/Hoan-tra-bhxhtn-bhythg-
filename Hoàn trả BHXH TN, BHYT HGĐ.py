@@ -345,7 +345,7 @@ def tao_mau_d11a_ht_bytes(du_lieu):
     ws.row_dimensions[3].height = 24
 
     ws.merge_cells("A4:O4")
-   ws["A4"] = f"Tháng {du_lieu['tu_thang_bao_cao']} đến tháng {du_lieu['den_thang_bao_cao']}"
+    ws["A4"] = f"Tháng {du_lieu['tu_thang_bao_cao']} đến tháng {du_lieu['den_thang_bao_cao']}"
     ws["A4"].font = f_12_i
     ws["A4"].alignment = align_c
     ws.row_dimensions[4].height = 22
