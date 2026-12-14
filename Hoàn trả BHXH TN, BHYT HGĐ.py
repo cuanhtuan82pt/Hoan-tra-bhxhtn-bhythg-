@@ -173,7 +173,7 @@ def tao_phieu_trinh_bytes(du_lieu):
         p3 = cell_1.add_paragraph()
         p3.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         p3.paragraph_format.first_line_indent = Mm(8)
-        them_chu(p3, f"Sau khi đối chiếu hồ sơ tiếp nhận với dữ liệu quản lý trên phần mềm TST, {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']} hạn thẻ từ ngày {du_lieu['tu_thoi_gian']} đến ngày {du_lieu['den_thoi_gian']} trùng thời gian tham gia BHYT bắt buộc tháng {du_lieu['thang_trung']}, số tháng hoàn trả là {du_lieu['so_thang_hoan_word']} tháng với số tiền là: {tien_so} đồng (Bằng chữ: ", size=13)
+        them_chu(p3, f"Sau khi đối chiếu hồ sơ tiếp nhận với dữ liệu quản lý trên phần mềm TST, {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']} hạn thẻ từ ngày {du_lieu['tu_thoi_gian']} đến ngày {du_lieu['den_thoi_gian']} trùng thời gian tham gia BHYT đối tượng khác tháng {du_lieu['thang_trung']}, số tháng hoàn trả là {du_lieu['so_thang_hoan_word']} tháng với số tiền là: {tien_so} đồng (Bằng chữ: ", size=13)
         them_chu(p3, tien_chu, italic=True, size=13)
         them_chu(p3, ").", size=13)
     else:
