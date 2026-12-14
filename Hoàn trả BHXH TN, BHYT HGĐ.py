@@ -667,7 +667,70 @@ with st.form("form_hoan_tra"):
     nguoi_thu_huong = k1.text_input("Tên người thụ hưởng", value=ho_ten)
     so_tai_khoan = k2.text_input("Số tài khoản ngân hàng", value="105872087803" if is_bhyt else "2343553094")
     ten_ngan_hang = k3.text_input("Tên ngân hàng", value="Vietinbank" if is_bhyt else "techcombank chi nhánh vĩnh yên")
-       col_dl1, col_dl2, col_dl3, col_dl4 = st.columns(4)
+    
+    s1, s2 = st.columns(2)
+    nguoi_lap = s1.text_input("Chuyên viên lập biểu", value="Cù Anh Tuấn")
+    pho_giam_doc = s2.text_input("Phó Giám đốc / Lãnh đạo ký duyệt", value="Hoàng Trọng Lâm")
+
+    submitted = st.form_submit_button("✅ TẠO TRỌN BỘ HỒ SƠ PDF & EXCEL", use_container_width=True)
+
+if submitted:
+    du_lieu = {
+        "don_vi": thong_tin_dv,
+        "loai_ho_so": "BHYT" if is_bhyt else "BHXHTN",
+        "ngay": ngay,
+        "thang": thang,
+        "nam": nam,
+        "danh_xung": danh_xung,
+        "ho_ten": ho_ten.strip(),
+        "ma_so_bhxh": ma_so_bhxh.strip(),
+        "so_ho_so": so_ho_so.strip(),
+        "ma_diem_thu": ma_diem_thu.strip(),
+        "tu_thoi_gian": tu_thoi_gian.strip(),
+        "den_thoi_gian": den_thoi_gian.strip(),
+        "thang_trung": thang_trung.strip(),
+        "so_thang_hoan_word": f"{int(so_thang_hoan_so):02d}",
+        "so_thang_hoan_so": int(so_thang_hoan_so),
+        "phuong_thuc_dong": phuong_thuc_dong.strip(),
+        "doi_tuong_trung": doi_tuong_trung.strip(),
+        "thang_bao_cao": thang_bao_cao.strip(),
+        "muc_dong": int(muc_dong),
+        "so_thang_giam_d11": int(so_thang_giam_d11),
+        "ty_le_thu_lao": float(ty_le_thu_lao),
+        "dot_phat_sinh": dot_phat_sinh.strip(),
+        "dot_giam": dot_giam.strip(),
+        "nguoi_thu_huong": nguoi_thu_huong.strip() if nguoi_thu_huong.strip() else ho_ten.strip(),
+        "so_tai_khoan": so_tai_khoan.strip(),
+        "ten_ngan_hang": ten_ngan_hang.strip(),
+        "so_tien_hoan": int(so_tien_hoan),
+        "nguoi_lap": nguoi_lap.strip(),
+        "pho_giam_doc": pho_giam_doc.strip()
+    }
+
+    word_bytes = tao_phieu_trinh_bytes(du_lieu)
+    d11_bytes = tao_mau_d11a_ht_bytes(du_lieu)
+    c16_bytes = tao_mau_c16_ts_bytes(du_lieu)
+
+    word_pdf = chuyen_sang_pdf(word_bytes, "docx")
+    d11_pdf = chuyen_sang_pdf(d11_bytes, "xlsx")
+    c16_pdf = chuyen_sang_pdf(c16_bytes, "xlsx")
+
+    prefix = "BHYT" if is_bhyt else "BHXHTN"
+    ten_clean = du_lieu["ho_ten"]
+
+    zip_buf = io.BytesIO()
+    with zipfile.ZipFile(zip_buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr(f"Phieu_trinh_{prefix}_{ten_clean}.pdf", word_pdf)
+        zf.writestr(f"D11a_HT_{prefix}_{ten_clean}.pdf", d11_pdf)
+        zf.writestr(f"C16_TS_{prefix}_{ten_clean}.pdf", c16_pdf)
+        zf.writestr(f"Phieu_trinh_{prefix}_{ten_clean}.docx", word_bytes)
+        zf.writestr(f"D11a_HT_{prefix}_{ten_clean}.xlsx", d11_bytes)
+        zf.writestr(f"C16_TS_{prefix}_{ten_clean}.xlsx", c16_bytes)
+    zip_buf.seek(0)
+
+    st.success(f"Đã tạo xong trọn bộ hồ sơ PDF & Word/Excel ({thong_tin_dv['ten_ngan']}) cho **{ten_clean}**!")
+
+    col_dl1, col_dl2, col_dl3, col_dl4 = st.columns(4)
     col_dl1.download_button(
         label="📦 Tải tất cả (ZIP)",
         data=zip_buf.getvalue(),
