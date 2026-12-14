@@ -706,7 +706,6 @@ with st.form("form_hoan_tra"):
     pho_giam_doc = s2.text_input("Phó Giám đốc / Lãnh đạo ký duyệt", value="Hoàng Trọng Lâm")
 
     submitted = st.form_submit_button("✅ TẠO TRỌN BỘ 3 FILE HỒ SƠ", use_container_width=True)
-    ata=c16_pdf, file_name=f"C16_TS_{prefix}_{ten_clean}.pdf", mime="application/pdf", use_container_width=True)
     if submitted:
     du_lieu = {
         "don_vi": thong_tin_dv,
