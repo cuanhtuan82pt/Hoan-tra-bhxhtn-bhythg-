@@ -729,10 +729,14 @@ with st.form("form_hoan_tra"):
     zip_buf.seek(0)
 
     st.success(f"Đã tạo xong trọn bộ hồ sơ PDF & Word/Excel ({thong_tin_dv['ten_ngan']}) cho **{ten_clean}**!")
+col_dl1, col_dl2, col_dl3, col_dl4 = st.columns(4)
+    with col_dl1:
+        st.download_button("📦 Tải tất cả (ZIP)", data=zip_buf.getvalue(), file_name=f"Ho_so_{prefix}_{ten_clean}.zip", mime="application/zip", use_container_width=True)
+    with col_dl2:
+        st.download_button("📕 Phiếu trình (.pdf)", data=word_pdf, file_name=f"Phieu_trinh_{prefix}_{ten_clean}.pdf", mime="application/pdf", use_container_width=True)
+    with col_dl3:
+        st.download_button("📕 Mẫu D11a-HT (.pdf)", data=d11_pdf, file_name=f"D11a_HT_{prefix}_{ten_clean}.pdf", mime="application/pdf", use_container_width=True)
+    with col_dl4:
+        st.download_button("📕 Mẫu C16-TS (.pdf)", data=c16_pdf, file_name=f"C16_TS_{prefix}_{ten_clean}.pdf", mime="application/pdf", use_container_width=True)
 
-    col_dl1, col_dl2, col_dl3, col_dl4 = st.columns(4)
-    col_dl1.download_button("📦 Tải tất cả (ZIP)", data=zip_buf.getvalue(), file_name=f"Ho_so_{prefix}_{ten_clean}.zip", mime="application/zip", use_container_width=True)
-    col_dl2.download_button("📕 Phiếu trình (.pdf)", data=word_pdf, file_name=f"Phieu_trinh_{prefix}_{ten_clean}.pdf", mime="application/pdf", use_container_width=True)
-    col_dl3.download_button("📕 Mẫu D11a-HT (.pdf)", data=d11_pdf, file_name=f"D11a_HT_{prefix}_{ten_clean}.pdf", mime="application/pdf", use_container_width=True)
-    col_dl4.download_button("📕 Mẫu C16-TS (.pdf)", data=c16_pdf, file_name=f"C16_TS_{prefix}_{ten_clean}.pdf", mime="application/pdf", use_container_width=True)
-
+   
