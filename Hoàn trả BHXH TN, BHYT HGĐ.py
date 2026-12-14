@@ -1,7 +1,8 @@
 import io
 import zipfile
-import streamlit as st
-import docx
+import subprocess
+import tempfile
+import os
 from docx import Document
 from docx.shared import Pt, Mm
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -595,7 +596,20 @@ def tao_mau_c16_ts_bytes(du_lieu):
     return buf.getvalue()
 
 st.title("📄 HỆ THỐNG TẠO HỒ SƠ HOÀN TRẢ BHXH / BHYT")
-
+def chuyen_sang_pdf(file_bytes, duoi_file):
+    with tempfile.TemporaryDirectory() as tmpdir:
+        input_path = os.path.join(tmpdir, f"input.{duoi_file}")
+        with open(input_path, "wb") as f:
+            f.write(file_bytes)
+        subprocess.run(
+            ["libreoffice", "--headless", "--convert-to", "pdf", "--outdir", tmpdir, input_path],
+            check=True
+        )
+        pdf_path = os.path.join(tmpdir, "input.pdf")
+        with open(pdf_path, "rb") as f:
+            return f.read()
+            
+st.title("📄 HỆ THỐNG TẠO HỒ SƠ HOÀN TRẢ BHXH / BHYT")
 col_dv, col_loai = st.columns(2)
 with col_dv:
     don_vi_chon = st.selectbox("Chọn cơ quan Bảo hiểm xã hội:", options=list(CAU_HINH_DON_VI.keys()))
@@ -693,24 +707,31 @@ if submitted:
         "pho_giam_doc": pho_giam_doc.strip()
     }
 
-    word_bytes = tao_phieu_trinh_bytes(du_lieu)
+        word_bytes = tao_phieu_trinh_bytes(du_lieu)
     d11_bytes = tao_mau_d11a_ht_bytes(du_lieu)
     c16_bytes = tao_mau_c16_ts_bytes(du_lieu)
+
+    word_pdf = chuyen_sang_pdf(word_bytes, "docx")
+    d11_pdf = chuyen_sang_pdf(d11_bytes, "xlsx")
+    c16_pdf = chuyen_sang_pdf(c16_bytes, "xlsx")
 
     prefix = "BHYT" if is_bhyt else "BHXHTN"
     ten_clean = du_lieu["ho_ten"]
 
     zip_buf = io.BytesIO()
     with zipfile.ZipFile(zip_buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr(f"Phieu_trinh_{prefix}_{ten_clean}.pdf", word_pdf)
+        zf.writestr(f"D11a_HT_{prefix}_{ten_clean}.pdf", d11_pdf)
+        zf.writestr(f"C16_TS_{prefix}_{ten_clean}.pdf", c16_pdf)
         zf.writestr(f"Phieu_trinh_{prefix}_{ten_clean}.docx", word_bytes)
         zf.writestr(f"D11a_HT_{prefix}_{ten_clean}.xlsx", d11_bytes)
         zf.writestr(f"C16_TS_{prefix}_{ten_clean}.xlsx", c16_bytes)
     zip_buf.seek(0)
 
-    st.success(f"Đã tạo xong trọn bộ 3 tệp hồ sơ ({thong_tin_dv['ten_ngan']}) cho **{ten_clean}**! Bấm nút bên dưới để tải về:")
+    st.success(f"Đã tạo xong trọn bộ hồ sơ PDF & Word/Excel ({thong_tin_dv['ten_ngan']}) cho **{ten_clean}**!")
 
     col_dl1, col_dl2, col_dl3, col_dl4 = st.columns(4)
     col_dl1.download_button("📦 Tải tất cả (ZIP)", data=zip_buf.getvalue(), file_name=f"Ho_so_{prefix}_{ten_clean}.zip", mime="application/zip", use_container_width=True)
-    col_dl2.download_button("📝 Phiếu trình (.docx)", data=word_bytes, file_name=f"Phieu_trinh_{prefix}_{ten_clean}.docx", mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", use_container_width=True)
-    col_dl3.download_button("📊 Mẫu D11a-HT (.xlsx)", data=d11_bytes, file_name=f"D11a_HT_{prefix}_{ten_clean}.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True)
-    col_dl4.download_button("📋 Mẫu C16-TS (.xlsx)", data=c16_bytes, file_name=f"C16_TS_{prefix}_{ten_clean}.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True)
+    col_dl2.download_button("📕 Phiếu trình (.pdf)", data=word_pdf, file_name=f"Phieu_trinh_{prefix}_{ten_clean}.pdf", mime="application/pdf", use_container_width=True)
+    col_dl3.download_button("📕 Mẫu D11a-HT (.pdf)", data=d11_pdf, file_name=f"D11a_HT_{prefix}_{ten_clean}.pdf", mime="application/pdf", use_container_width=True)
+    col_dl4.download_button("📕 Mẫu C16-TS (.pdf)", data=c16_pdf, file_name=f"C16_TS_{prefix}_{ten_clean}.pdf", mime="application/pdf", use_container_width=True)
