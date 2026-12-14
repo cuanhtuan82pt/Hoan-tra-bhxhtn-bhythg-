@@ -707,9 +707,13 @@ if submitted:
         "pho_giam_doc": pho_giam_doc.strip()
     }
 
-        word_bytes = tao_phieu_trinh_bytes(du_lieu)
+      du_lieu = {
+        ...
+        "pho_giam_doc": pho_giam_doc.strip()
+    }
+
+    word_bytes = tao_phieu_trinh_bytes(du_lieu)
     d11_bytes = tao_mau_d11a_ht_bytes(du_lieu)
-    c16_bytes = tao_mau_c16_ts_bytes(du_lieu)
 
     word_pdf = chuyen_sang_pdf(word_bytes, "docx")
     d11_pdf = chuyen_sang_pdf(d11_bytes, "xlsx")
