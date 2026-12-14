@@ -697,7 +697,26 @@ with st.form("form_hoan_tra"):
 
     if not is_bhyt:
         b1, b2 = st.columns(2)
-        phuong_thuc_dong = b1.text_input("Phương thức đóng", value="theo phương thức đóng 12 tháng")
+        ds_phuong_thuc = [
+            "theo phương thức đóng hàng tháng",
+            "theo phương thức đóng 03 tháng một lần",
+            "theo phương thức đóng 06 tháng một lần",
+            "theo phương thức đóng 12 tháng một lần",
+            "theo phương thức đóng một lần cho nhiều năm về sau (60 tháng)"
+        ]
+        # Tự động khớp nếu có cột Phuong_thuc_dong trong file Excel, mặc định chọn 12 tháng (index=3)
+        pt_excel = str(row_data.get("Phuong_thuc_dong", ""))
+        idx_mac_dinh = ds_phuong_thuc.index(pt_excel) if pt_excel in ds_phuong_thuc else 3
+
+        phuong_thuc_dong = b1.selectbox(
+            "Phương thức đóng",
+            options=ds_phuong_thuc,
+            index=idx_mac_dinh
+        )
+        doi_tuong_trung = b2.text_input("Đối tượng tham gia trùng", value="đối tượng tham gia BHXH bắt buộc")
+    else:
+        phuong_thuc_dong = ""
+        doi_tuong_trung = ""
         doi_tuong_trung = b2.text_input("Đối tượng tham gia trùng", value="đối tượng tham gia BHXH bắt buộc")
     else:
         phuong_thuc_dong = ""
