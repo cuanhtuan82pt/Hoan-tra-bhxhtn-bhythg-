@@ -673,8 +673,8 @@ with st.form("form_hoan_tra"):
     pho_giam_doc = s2.text_input("Phó Giám đốc / Lãnh đạo ký duyệt", value="Hoàng Trọng Lâm")
 
     submitted = st.form_submit_button("✅ TẠO TRỌN BỘ 3 FILE HỒ SƠ", use_container_width=True)
-
-if submitted:
+    ata=c16_pdf, file_name=f"C16_TS_{prefix}_{ten_clean}.pdf", mime="application/pdf", use_container_width=True)
+    if submitted:
     du_lieu = {
         "don_vi": thong_tin_dv,
         "loai_ho_so": "BHYT" if is_bhyt else "BHXHTN",
@@ -707,13 +707,9 @@ if submitted:
         "pho_giam_doc": pho_giam_doc.strip()
     }
 
-      du_lieu = {
-        ...
-        "pho_giam_doc": pho_giam_doc.strip()
-    }
-
     word_bytes = tao_phieu_trinh_bytes(du_lieu)
     d11_bytes = tao_mau_d11a_ht_bytes(du_lieu)
+    c16_bytes = tao_mau_c16_ts_bytes(du_lieu)
 
     word_pdf = chuyen_sang_pdf(word_bytes, "docx")
     d11_pdf = chuyen_sang_pdf(d11_bytes, "xlsx")
@@ -739,3 +735,4 @@ if submitted:
     col_dl2.download_button("📕 Phiếu trình (.pdf)", data=word_pdf, file_name=f"Phieu_trinh_{prefix}_{ten_clean}.pdf", mime="application/pdf", use_container_width=True)
     col_dl3.download_button("📕 Mẫu D11a-HT (.pdf)", data=d11_pdf, file_name=f"D11a_HT_{prefix}_{ten_clean}.pdf", mime="application/pdf", use_container_width=True)
     col_dl4.download_button("📕 Mẫu C16-TS (.pdf)", data=c16_pdf, file_name=f"C16_TS_{prefix}_{ten_clean}.pdf", mime="application/pdf", use_container_width=True)
+
