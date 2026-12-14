@@ -104,7 +104,6 @@ def them_chu(p, text, bold=False, italic=False, size=13):
     return r
 def them_chu(p, text, bold=False, italic=False, size=13):
     r = p.add_run(text)
-    ...
     return r
 
 # <--- BẠN ĐẶT CON TRỎ CHUỘT VÀ DÁN TOÀN BỘ ĐOẠN CODE VÀO CHÍNH GIỮA KHOẢNG TRỐNG NÀY --->
