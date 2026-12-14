@@ -699,9 +699,9 @@ with st.form("form_hoan_tra"):
         b1, b2 = st.columns(2)
         ds_phuong_thuc = [
             "theo phương thức đóng hàng tháng",
-            "theo phương thức đóng 03 tháng một lần",
-            "theo phương thức đóng 06 tháng một lần",
-            "theo phương thức đóng 12 tháng một lần",
+            "theo phương thức đóng 03 tháng",
+            "theo phương thức đóng 06 tháng",
+            "theo phương thức đóng 12 tháng",
             "theo phương thức đóng một lần cho nhiều năm về sau (60 tháng)"
         ]
         # Tự động khớp nếu có cột Phuong_thuc_dong trong file Excel, mặc định chọn 12 tháng (index=3)
