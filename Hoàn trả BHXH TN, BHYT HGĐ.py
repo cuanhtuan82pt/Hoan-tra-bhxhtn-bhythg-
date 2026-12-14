@@ -680,7 +680,7 @@ with st.form("form_hoan_tra"):
     ma_so_bhxh = c6.text_input("Mã số BHXH / CCCD", value=str(row_data.get("Ma_so_BHXH", "025081005289" if is_bhyt else "025176013531")))
     so_ho_so = c7.text_input("Số hồ sơ tiếp nhận", value=str(row_data.get("So_ho_so", "24192.G/2026/02506" if is_bhyt else "24054/2026/02506")))
     ma_diem_thu = c8.text_input("Mã điểm thu / Đơn vị", value=str(row_data.get("Ma_diem_thu", "BI0135F" if is_bhyt else "IS0059C")))
-       st.subheader("2. Thời gian tham gia & Đối chiếu trùng")
+    st.subheader("2. Thời gian tham gia & Đối chiếu trùng")
     t1, t2, t3, t4 = st.columns(4)
     tu_thoi_gian = t1.text_input("Từ ngày / Từ tháng", value=str(row_data.get("Tu_thoi_gian", "18/02/2026" if is_bhyt else "7/2026")))
     den_thoi_gian = t2.text_input("Đến ngày / Đến tháng", value=str(row_data.get("Den_thoi_gian", "17/02/2027" if is_bhyt else "10/2026")))
