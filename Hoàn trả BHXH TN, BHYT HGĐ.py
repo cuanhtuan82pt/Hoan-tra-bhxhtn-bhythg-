@@ -665,9 +665,9 @@ if uploaded_file is not None:
     df_up = pd.read_excel(uploaded_file, dtype={"Ma_so_BHXH": str, "So_tai_khoan": str, "Dot_phat_sinh": str, "Dot_giam": str})
     
     # Tự động định dạng lại cột ngày tháng nếu Excel lưu dạng yyyy-mm-dd 00:00:00
-    for col_ngay in ["Tu_thoi_gian", "Den_thoi_gian"]:
+     for col_ngay in ["Tu_thoi_gian", "Den_thoi_gian", "Thang_trung"]:
         if col_ngay in df_up.columns:
-            df_up[col_ngay] = pd.to_datetime(df_up[col_ngay], errors='ignore').apply(
+            df_up[col_ngay] = df_up[col_ngay].apply(
                 lambda x: x.strftime("%d/%m/%Y") if hasattr(x, "strftime") else str(x).split(" ")[0]
             )
             
