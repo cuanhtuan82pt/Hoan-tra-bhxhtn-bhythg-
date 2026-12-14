@@ -1,3 +1,26 @@
+cau_hinh_don_vi = {
+    "Bảo hiểm xã hội Việt Nam": {
+        "cap_tren": "",
+        "ten_don_vi": "BẢO HIỂM XÃ HỘI VIỆT NAM",
+        "kinh_gui": "Kính gửi: Phó Tổng Giám đốc BHXH Việt Nam."
+    },
+    "Bảo hiểm xã hội tỉnh Phú Thọ": {
+        "cap_tren": "BẢO HIỂM XÃ HỘI VIỆT NAM",
+        "ten_don_vi": "BẢO HIỂM XÃ HỘI TỈNH PHÚ THỌ",
+        "kinh_gui": "Kính gửi: Phó Giám đốc BHXH tỉnh Phú Thọ."
+    },
+    "Bảo hiểm xã hội cơ sở Lâm Thao": {
+        "cap_tren": "BẢO HIỂM XÃ HỘI TỈNH PHÚ THỌ",
+        "ten_don_vi": "BẢO HIỂM XÃ HỘI CƠ SỞ LÂM THAO",
+        "kinh_gui": "Kính gửi: Phó Giám đốc BHXH Cơ sở Lâm Thao."
+    }
+}
+
+don_vi_chon = st.selectbox(
+    "Chọn cơ quan Bảo hiểm xã hội:",
+    options=list(cau_hinh_don_vi.keys())
+)
+thong_tin = cau_hinh_don_vi[don_vi_chon]
 import io
 import zipfile
 import streamlit as st
