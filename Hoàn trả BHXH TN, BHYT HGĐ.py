@@ -688,43 +688,6 @@ if submitted:
         "dot_giam": dot_giam.strip(),
         "nguoi_thu_huong": nguoi_thu_huong.strip() if nguoi_thu_huong.strip() else ho_ten.strip(),
         "so_tai_khoan": so_tai_khoan.strip(),
-"ten_ngan_hang": ten_ngan_hang.strip(),
-"so_tien_hoan": int(so_tien_hoan),
-"nguoi_lap": nguoi_lap.strip(),
-"pho_giam_doc": pho_giam_doc.strip()
-}
-word_bytes = tao_phieu_trinh_bytes(du_lieu)
-d11_bytes = tao_mau_d11a_ht_bytes(du_lieu)
-c16_bytes = tao_mau_c16_ts_bytes(du_lieu)
-prefix = "BHYT" if is_bhyt else "BHXHTN"
-ten_clean = du_lieu["ho_ten"]
-if submitted:
-    du_lieu = {
-        "don_vi": thong_tin_dv,
-        "loai_ho_so": "BHYT" if is_bhyt else "BHXHTN",
-        "ngay": ngay,
-        "thang": thang,
-        "nam": nam,
-        "danh_xung": danh_xung,
-        "ho_ten": ho_ten.strip(),
-        "ma_so_bhxh": ma_so_bhxh.strip(),
-        "so_ho_so": so_ho_so.strip(),
-        "ma_diem_thu": ma_diem_thu.strip(),
-        "tu_thoi_gian": tu_thoi_gian.strip(),
-        "den_thoi_gian": den_thoi_gian.strip(),
-        "thang_trung": thang_trung.strip(),
-        "so_thang_hoan_word": f"{int(so_thang_hoan_so):02d}",
-        "so_thang_hoan_so": int(so_thang_hoan_so),
-        "phuong_thuc_dong": phuong_thuc_dong.strip(),
-        "doi_tuong_trung": doi_tuong_trung.strip(),
-        "thang_bao_cao": thang_bao_cao.strip(),
-        "muc_dong": int(muc_dong),
-        "so_thang_giam_d11": int(so_thang_giam_d11),
-        "ty_le_thu_lao": float(ty_le_thu_lao),
-        "dot_phat_sinh": dot_phat_sinh.strip(),
-        "dot_giam": dot_giam.strip(),
-        "nguoi_thu_huong": nguoi_thu_huong.strip() if nguoi_thu_huong.strip() else ho_ten.strip(),
-        "so_tai_khoan": so_tai_khoan.strip(),
         "ten_ngan_hang": ten_ngan_hang.strip(),
         "so_tien_hoan": int(so_tien_hoan),
         "nguoi_lap": nguoi_lap.strip(),
@@ -752,4 +715,3 @@ if submitted:
     col_dl2.download_button("📝 Phiếu trình (.docx)", data=word_bytes, file_name=f"Phieu_trinh_{prefix}_{ten_clean}.docx", mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", use_container_width=True)
     col_dl3.download_button("📊 Mẫu D11a-HT (.xlsx)", data=d11_bytes, file_name=f"D11a_HT_{prefix}_{ten_clean}.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True)
     col_dl4.download_button("📋 Mẫu C16-TS (.xlsx)", data=c16_bytes, file_name=f"C16_TS_{prefix}_{ten_clean}.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True)
-
