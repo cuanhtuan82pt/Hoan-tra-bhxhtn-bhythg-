@@ -3,6 +3,8 @@ import zipfile
 import subprocess
 import tempfile
 import os
+import pandas as pd
+import streamlit as st
 import streamlit as st
 import docx
 from docx import Document
@@ -623,6 +625,48 @@ with col_loai:
 
 st.caption(f"{thong_tin_dv['ten_ngan']} - Tự động xuất trọn bộ Phiếu trình (.docx), Mẫu D11a-HT (.xlsx) và Mẫu C16-TS (.xlsx)")
 is_bhyt = "BHYT" in loai_nghiep_vu
+st.subheader("📥 Import dữ liệu từ file Excel (Tùy chọn)")
+
+# Tạo file Excel mẫu để người dùng tải về nhập liệu cho đúng cột
+df_mau = pd.DataFrame([{
+    "Ho_ten": "Nguyễn Chí Luận",
+    "Danh_xung": "ông",
+    "Ma_so_BHXH": "025081005289",
+    "So_ho_so": "24192.G/2026/02506",
+    "Ma_diem_thu": "BI0135F",
+    "Tu_thoi_gian": "18/02/2026",
+    "Den_thoi_gian": "17/02/2027",
+    "Thang_trung": "9/2026",
+    "So_thang_hoan": 5,
+    "Muc_dong": 1010880,
+    "So_tien_hoan": 421200,
+    "So_thang_giam_D11": 7,
+    "Ty_le_thu_lao": 9.8,
+    "Dot_phat_sinh": "2026.02.000007",
+    "Dot_giam": "2026.09.000015",
+    "Nguoi_thu_huong": "Nguyễn Chí Luận",
+    "So_tai_khoan": "105872087803",
+    "Ten_ngan_hang": "Vietinbank"
+}])
+
+buf_mau = io.BytesIO()
+df_mau.to_excel(buf_mau, index=False)
+st.download_button(
+    label="📥 Tải file Excel mẫu chuẩn để nhập liệu",
+    data=buf_mau.getvalue(),
+    file_name="Mau_Import_Hoan_Tra.xlsx",
+    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+)
+
+uploaded_file = st.file_uploader("Chọn file Excel (.xlsx) đã nhập dữ liệu để tự động điền:", type=["xlsx"])
+
+row_data = {}
+if uploaded_file is not None:
+    df_up = pd.read_excel(uploaded_file, dtype={"Ma_so_BHXH": str, "So_tai_khoan": str})
+    if not df_up.empty:
+        chon_nguoi = st.selectbox("Chọn người tham gia từ file vừa tải lên:", df_up["Ho_ten"].tolist())
+        row_data = df_up[df_up["Ho_ten"] == chon_nguoi].iloc[0].to_dict()
+        st.info(f"Đã nạp dữ liệu của **{chon_nguoi}** vào biểu mẫu bên dưới!")
 
 with st.form("form_hoan_tra"):
     st.subheader("1. Thông tin chung & Người tham gia")
@@ -637,7 +681,11 @@ with st.form("form_hoan_tra"):
     ma_so_bhxh = c6.text_input("Mã số BHXH / CCCD", value="025081005289" if is_bhyt else "025176013531")
     so_ho_so = c7.text_input("Số hồ sơ tiếp nhận", value="24192.G/2026/02506" if is_bhyt else "24054/2026/02506")
     ma_diem_thu = c8.text_input("Mã điểm thu / Đơn vị", value="BI0135F" if is_bhyt else "IS0059C")
-
+    c5, c6, c7, c8 = st.columns(4)
+    ho_ten = c5.text_input("Họ và tên người tham gia", value=str(row_data.get("Ho_ten", "Nguyễn Chí Luận" if is_bhyt else "Hà Thị Khánh")))
+    ma_so_bhxh = c6.text_input("Mã số BHXH / CCCD", value=str(row_data.get("Ma_so_BHXH", "025081005289" if is_bhyt else "025176013531")))
+    so_ho_so = c7.text_input("Số hồ sơ tiếp nhận", value=str(row_data.get("So_ho_so", "24192.G/2026/02506" if is_bhyt else "24054/2026/02506")))
+    ma_diem_thu = c8.text_input("Mã điểm thu / Đơn vị", value=str(row_data.get("Ma_diem_thu", "BI0135F" if is_bhyt else "IS0059C")))
     st.subheader("2. Thời gian tham gia & Đối chiếu trùng")
     t1, t2, t3, t4 = st.columns(4)
     tu_thoi_gian = t1.text_input("Từ ngày / Từ tháng", value="18/02/2026" if is_bhyt else "7/2026")
