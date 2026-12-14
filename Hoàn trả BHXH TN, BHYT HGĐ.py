@@ -667,6 +667,39 @@ with st.form("form_hoan_tra"):
     nguoi_thu_huong = k1.text_input("Tên người thụ hưởng", value=ho_ten)
     so_tai_khoan = k2.text_input("Số tài khoản ngân hàng", value="105872087803" if is_bhyt else "2343553094")
     ten_ngan_hang = k3.text_input("Tên ngân hàng", value="Vietinbank" if is_bhyt else "techcombank chi nhánh vĩnh yên")
+    col_dl1, col_dl2, col_dl3, col_dl4 = st.columns(4)
+    with col_dl1:
+        st.download_button(
+            label="📦 Tải tất cả (ZIP)",
+            data=zip_buf.getvalue(),
+            file_name=f"Ho_so_{prefix}_{ten_clean}.zip",
+            mime="application/zip",
+            use_container_width=True
+        )
+    with col_dl2:
+        st.download_button(
+            label="📕 Phiếu trình (.pdf)",
+            data=word_pdf,
+            file_name=f"Phieu_trinh_{prefix}_{ten_clean}.pdf",
+            mime="application/pdf",
+            use_container_width=True
+        )
+    with col_dl3:
+        st.download_button(
+            label="📕 Mẫu D11a-HT (.pdf)",
+            data=d11_pdf,
+            file_name=f"D11a_HT_{prefix}_{ten_clean}.pdf",
+            mime="application/pdf",
+            use_container_width=True
+        )
+    with col_dl4:
+        st.download_button(
+            label="📕 Mẫu C16-TS (.pdf)",
+            data=c16_pdf,
+            file_name=f"C16_TS_{prefix}_{ten_clean}.pdf",
+            mime="application/pdf",
+            use_container_width=True
+        )
 
     s1, s2 = st.columns(2)
     nguoi_lap = s1.text_input("Chuyên viên lập biểu", value="Cù Anh Tuấn")
