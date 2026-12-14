@@ -662,7 +662,15 @@ uploaded_file = st.file_uploader("Chọn file Excel (.xlsx) đã nhập dữ li�
 
 row_data = {}
 if uploaded_file is not None:
-    df_up = pd.read_excel(uploaded_file, dtype={"Ma_so_BHXH": str, "So_tai_khoan": str})
+    df_up = pd.read_excel(uploaded_file, dtype={"Ma_so_BHXH": str, "So_tai_khoan": str, "Dot_phat_sinh": str, "Dot_giam": str})
+    
+    # Tự động định dạng lại cột ngày tháng nếu Excel lưu dạng yyyy-mm-dd 00:00:00
+    for col_ngay in ["Tu_thoi_gian", "Den_thoi_gian"]:
+        if col_ngay in df_up.columns:
+            df_up[col_ngay] = pd.to_datetime(df_up[col_ngay], errors='ignore').apply(
+                lambda x: x.strftime("%d/%m/%Y") if hasattr(x, "strftime") else str(x).split(" ")[0]
+            )
+            
     if not df_up.empty:
         chon_nguoi = st.selectbox("Chọn người tham gia từ file vừa tải lên:", df_up["Ho_ten"].tolist())
         row_data = df_up[df_up["Ho_ten"] == chon_nguoi].iloc[0].to_dict()
