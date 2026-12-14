@@ -717,8 +717,6 @@ with st.form("form_hoan_tra"):
     else:
         phuong_thuc_dong = ""
         doi_tuong_trung = ""
-        doi_tuong_trung = b2.text_input("Đối tượng tham gia trùng", value="đối tượng tham gia BHXH bắt buộc")
-
     st.subheader("3. Số tiền, Thù lao (D11a-HT) & Tài khoản nhận (C16-TS)")
     m1, m2, m3, m4 = st.columns(4)
     muc_dong = m1.number_input("Mức đóng (đồng)", min_value=0, step=1000, value=int(row_data.get("Muc_dong", 1010880 if is_bhyt else 2500000)))
