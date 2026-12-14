@@ -102,6 +102,14 @@ def them_chu(p, text, bold=False, italic=False, size=13):
     r.font.size = Pt(size)
     r._element.rPr.rFonts.set(qn('w:eastAsia'), 'Times New Roman')
     return r
+def them_chu(p, text, bold=False, italic=False, size=13):
+    r = p.add_run(text)
+    ...
+    return r
+
+# <--- BẠN ĐẶT CON TRỎ CHUỘT VÀ DÁN TOÀN BỘ ĐOẠN CODE VÀO CHÍNH GIỮA KHOẢNG TRỐNG NÀY --->
+
+def tao_mau_d11a_ht_bytes(du_lieu):
 def tao_phieu_trinh_bytes(du_lieu):
     doc = Document()
     section = doc.sections[0]
