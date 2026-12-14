@@ -345,7 +345,7 @@ def tao_mau_d11a_ht_bytes(du_lieu):
     ws.row_dimensions[3].height = 24
 
     ws.merge_cells("A4:O4")
-    ws["A4"] = f"Tháng {du_lieu['thang_bao_cao']} đến tháng {du_lieu['thang_bao_cao']}"
+   ws["A4"] = f"Tháng {du_lieu['tu_thang_bao_cao']} đến tháng {du_lieu['den_thang_bao_cao']}"
     ws["A4"].font = f_12_i
     ws["A4"].alignment = align_c
     ws.row_dimensions[4].height = 22
@@ -660,11 +660,11 @@ with st.form("form_hoan_tra"):
     so_thang_giam_d11 = m3.number_input("Số tháng giảm (D11a-HT)", min_value=1, max_value=60, value=7 if is_bhyt else 8)
     ty_le_thu_lao = m4.number_input("Tỷ lệ % thù lao thu hồi", min_value=0.0, max_value=100.0, step=0.1, value=9.8 if is_bhyt else 19.0)
 
-    d1, d2, d3 = st.columns(3)
-    thang_bao_cao = d1.text_input("Tháng báo cáo (D11a-HT)", value="7/2026" if is_bhyt else "11/2026")
-    dot_phat_sinh = d2.text_input("Đợt phát sinh", value="2026.02.000007" if is_bhyt else "2026.07.000009")
-    dot_giam = d3.text_input("Đợt phát sinh giảm", value="2026.09.000015" if is_bhyt else "2026.11.000008")
-
+    d1, d2, d3, d4 = st.columns(4)
+    tu_thang_bao_cao = d1.text_input("Từ tháng (D11a-HT)", value="7/2026" if is_bhyt else "11/2026")
+    den_thang_bao_cao = d2.text_input("Đến tháng (D11a-HT)", value="12/2026")
+    dot_phat_sinh = d3.text_input("Đợt phát sinh", value="2026.02.000007" if is_bhyt else "2026.07.000009")
+    dot_giam = d4.text_input("Đợt phát sinh giảm", value="2026.09.000015" if is_bhyt else "2026.11.000008")
     st.subheader("4. Thông tin người thụ hưởng & Cán bộ ký duyệt")
     k1, k2, k3 = st.columns(3)
     nguoi_thu_huong = k1.text_input("Tên người thụ hưởng", value=ho_ten)
@@ -696,7 +696,8 @@ if submitted:
         "so_thang_hoan_so": int(so_thang_hoan_so),
         "phuong_thuc_dong": phuong_thuc_dong.strip(),
         "doi_tuong_trung": doi_tuong_trung.strip(),
-        "thang_bao_cao": thang_bao_cao.strip(),
+        "tu_thang_bao_cao": tu_thang_bao_cao.strip(),
+        "den_thang_bao_cao": den_thang_bao_cao.strip(),
         "muc_dong": int(muc_dong),
         "so_thang_giam_d11": int(so_thang_giam_d11),
         "ty_le_thu_lao": float(ty_le_thu_lao),
