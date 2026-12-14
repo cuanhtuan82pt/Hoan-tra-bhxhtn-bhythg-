@@ -675,12 +675,6 @@ with st.form("form_hoan_tra"):
     thang = c2.text_input("Tháng lập", value="12")
     nam = c3.text_input("Năm lập", value="2026")
     danh_xung = c4.selectbox("Danh xưng", ["ông", "bà"], index=0 if is_bhyt else 1)
-
-    c5, c6, c7, c8 = st.columns(4)
-    ho_ten = c5.text_input("Họ và tên người tham gia", value="Nguyễn Chí Luận" if is_bhyt else "Hà Thị Khánh")
-    ma_so_bhxh = c6.text_input("Mã số BHXH / CCCD", value="025081005289" if is_bhyt else "025176013531")
-    so_ho_so = c7.text_input("Số hồ sơ tiếp nhận", value="24192.G/2026/02506" if is_bhyt else "24054/2026/02506")
-    ma_diem_thu = c8.text_input("Mã điểm thu / Đơn vị", value="BI0135F" if is_bhyt else "IS0059C")
     c5, c6, c7, c8 = st.columns(4)
     ho_ten = c5.text_input("Họ và tên người tham gia", value=str(row_data.get("Ho_ten", "Nguyễn Chí Luận" if is_bhyt else "Hà Thị Khánh")))
     ma_so_bhxh = c6.text_input("Mã số BHXH / CCCD", value=str(row_data.get("Ma_so_BHXH", "025081005289" if is_bhyt else "025176013531")))
