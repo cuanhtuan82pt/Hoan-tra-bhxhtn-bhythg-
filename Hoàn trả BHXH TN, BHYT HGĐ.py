@@ -289,7 +289,7 @@ def tao_phieu_trinh_bytes(du_lieu):
     return buf.getvalue()
 
 def tao_mau_d11a_ht_bytes(du_lieu):
-wb = openpyxl.Workbook()
+    wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "D11a-HT"
     dv = du_lieu["don_vi"]
