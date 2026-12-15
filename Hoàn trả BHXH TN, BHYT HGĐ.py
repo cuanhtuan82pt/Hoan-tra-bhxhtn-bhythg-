@@ -195,6 +195,100 @@ def tao_phieu_trinh_bytes(du_lieu):
     else:
         them_chu(p_vd, f"Thực hiện hoàn trả tiền BHXH tự nguyện cho {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']}.", size=13)
 def tao_mau_d11a_ht_bytes(du_lieu):
+        main_table = doc.add_table(rows=2, cols=2)
+    main_table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    main_table.autofit = False
+
+    main_table.columns[0].width = Mm(105)
+    main_table.columns[1].width = Mm(70)
+
+    cell_1 = main_table.cell(0, 0)
+    can_le_o(cell_1, top=80, bottom=80, left=130, right=130)
+    p1 = cell_1.paragraphs[0]
+    them_chu(p1, "1. Tóm tắt nội dung.", bold=True, size=13)
+
+    p2 = cell_1.add_paragraph()
+    p2.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    p2.paragraph_format.first_line_indent = Mm(8)
+    p2.paragraph_format.space_before = Pt(2)
+    them_chu(p2, "Căn cứ vào hồ sơ tiếp nhận số: ", size=13)
+    them_chu(p2, f"{du_lieu['so_ho_so']} ", bold=True, size=13)
+
+    if du_lieu["loai_ho_so"] == "BHYT":
+        them_chu(p2, f"{du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']}, tham gia tại mã ({du_lieu['ma_diem_thu']}) về việc hoàn trả tiền BHYT HGĐ.", size=13)
+        p3 = cell_1.add_paragraph()
+        p3.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p3.paragraph_format.first_line_indent = Mm(8)
+        them_chu(p3, f"Sau khi đối chiếu hồ sơ tiếp nhận với dữ liệu quản lý trên phần mềm TST, {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']} hạn thẻ từ ngày {du_lieu['tu_thoi_gian']} đến ngày {du_lieu['den_thoi_gian']} trùng thời gian tham gia BHYT đối tượng khác tháng {du_lieu['thang_trung']}, số tháng hoàn trả là {du_lieu['so_thang_hoan_word']} tháng với số tiền là: {tien_so} đồng (Bằng chữ: ", size=13)
+        them_chu(p3, tien_chu, italic=True, size=13)
+        them_chu(p3, ").", size=13)
+    else:
+        them_chu(p2, f"{du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']}, tham gia tại mã ({du_lieu['ma_diem_thu']}) về việc hoàn trả tiền BHXH tự nguyện.", size=13)
+        p3 = cell_1.add_paragraph()
+        p3.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p3.paragraph_format.first_line_indent = Mm(8)
+        them_chu(p3, f"Sau khi đối chiếu hồ sơ tiếp nhận với dữ liệu quản lý trên phần mềm TST, {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']} tham gia BHXH tự nguyện từ tháng {du_lieu['tu_thoi_gian']} đến tháng {du_lieu['den_thoi_gian']} {du_lieu['phuong_thuc_dong']} trùng thời gian tham gia {du_lieu['doi_tuong_trung']} từ tháng {du_lieu['thang_trung']}, số tháng hoàn trả là {du_lieu['so_thang_hoan_word']} tháng với số tiền là: {tien_so} đồng (Bằng chữ: ", size=13)
+        them_chu(p3, tien_chu, italic=True, size=13)
+        them_chu(p3, ").", size=13)
+
+    cell_2 = main_table.cell(1, 0)
+    can_le_o(cell_2, top=80, bottom=80, left=130, right=130)
+    p4 = cell_2.paragraphs[0]
+    them_chu(p4, "2. Đề xuất của Chuyên viên", bold=True, size=13)
+
+    p5 = cell_2.add_paragraph()
+    p5.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    p5.paragraph_format.first_line_indent = Mm(8)
+    p5.paragraph_format.space_before = Pt(2)
+    if du_lieu["loai_ho_so"] == "BHYT":
+        them_chu(p5, f"Căn cứ quy định tại Điểm 6.1 Khoản 6 Điều 10, điểm 3.3 Khoản 3 Điều 43 văn bản hợp nhất 922/VBHN-BHXH ngày 05/04/2023 của Bảo hiểm xã hội Việt Nam ban hành Quy trình thu BHXH, BHYT, BHTN, BHTNLĐ-BNN; Thực hiện Công văn số 582/BHXH-QLTST ngày 08/05/2023 của BHXH tỉnh Phú Thọ về việc thực hiện hoàn trả và thu hồi kinh phí chi thù lao cho TCHTPTĐT; bộ phận quản lý Thu và phát triển người tham gia xác định {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']} đủ điều kiện hoàn trả tiền đóng BHYT hộ gia đình với số tiền là: {tien_so} đồng (Bằng chữ: ", size=13)
+        them_chu(p5, tien_chu, italic=True, size=13)
+        them_chu(p5, ").", size=13)
+        p6 = cell_2.add_paragraph()
+        p6.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p6.paragraph_format.first_line_indent = Mm(8)
+        p6.paragraph_format.space_before = Pt(2)
+        them_chu(p6, "Kính trình Ông Phó Giám đốc phê duyệt hoàn trả tiền đóng BHYT hộ gia đình cho người tham gia theo quy định./.", italic=True, size=13)
+    else:
+        them_chu(p5, f"Căn cứ quy định tại Điểm e Khoản 2 Điều 2 Quyết định 366/QĐ-BHXH ngày 29/04/2026 của Bảo hiểm xã hội Việt Nam ban hành Quy trình thu BHXH, BHYT, BHTN, BHTNLĐ-BNN, quản lý sổ BHXH, thẻ BHYT; bộ phận quản lý Thu và phát triển người tham gia xác định {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']} đủ điều kiện hoàn trả tiền đóng BHXH tự nguyện với số tiền là: {tien_so} đồng (Bằng chữ: ", size=13)
+        them_chu(p5, tien_chu, italic=True, size=13)
+        them_chu(p5, ").", size=13)
+        p6 = cell_2.add_paragraph()
+        p6.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p6.paragraph_format.first_line_indent = Mm(8)
+        p6.paragraph_format.space_before = Pt(2)
+        them_chu(p6, "Kính trình Ông Phó Giám đốc phê duyệt hoàn trả tiền đóng BHXH tự nguyện cho người tham gia theo quy định./.", italic=True, size=13)
+
+    p_cv = cell_2.add_paragraph()
+    p_cv.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_cv.paragraph_format.space_before = Pt(4)
+    p_cv.paragraph_format.space_after = Pt(55)
+    them_chu(p_cv, "Chuyên viên", bold=True, size=13)
+
+    p_ten_cv = cell_2.add_paragraph()
+    p_ten_cv.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    them_chu(p_ten_cv, du_lieu["nguoi_lap"], bold=True, size=13)
+
+    cell_yk = main_table.cell(0, 1).merge(main_table.cell(1, 1))
+    can_le_o(cell_yk, top=80, bottom=80, left=110, right=110)
+
+    p_yk = cell_yk.paragraphs[0]
+    p_yk.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    them_chu(p_yk, "3. Ý kiến của Phó Giám đốc", bold=True, size=13)
+
+    for _ in range(8):
+        cell_yk.add_paragraph()
+
+    p_ky = cell_yk.add_paragraph()
+    p_ky.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    them_chu(p_ky, du_lieu["pho_giam_doc"], bold=True, size=13)
+
+    buf = io.BytesIO()
+    doc.save(buf)
+    buf.seek(0)
+    return buf.getvalue()
+
+
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "D11a-HT"
