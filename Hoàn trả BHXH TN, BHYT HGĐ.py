@@ -259,13 +259,8 @@ def tao_phieu_trinh_bytes(du_lieu):
     p_cv = cell_2.add_paragraph()
     p_cv.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_cv.paragraph_format.space_before = Pt(2)
-    p_cv.paragraph_format.space_after = Pt(36)
+    p_cv.paragraph_format.space_after = Pt(28)
     them_chu(p_cv, "Chuyên viên", bold=True, size=13)
-   
-
-
-    for _ in range(3):
-        cell_2.add_paragraph()
 
     p_ten_cv = cell_2.add_paragraph()
     p_ten_cv.alignment = WD_ALIGN_PARAGRAPH.CENTER
