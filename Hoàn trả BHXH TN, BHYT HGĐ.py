@@ -606,7 +606,6 @@ def chuyen_sang_pdf(file_bytes, duoi_file):
         with open(pdf_path, "rb") as f:
             return f.read()
             
-st.title("📄 HỆ THỐNG TẠO HỒ SƠ HOÀN TRẢ BHXH / BHYT")
 col_dv, col_loai = st.columns(2)
 with col_dv:
     don_vi_chon = st.selectbox("Chọn cơ quan Bảo hiểm xã hội:", options=list(CAU_HINH_DON_VI.keys()))
