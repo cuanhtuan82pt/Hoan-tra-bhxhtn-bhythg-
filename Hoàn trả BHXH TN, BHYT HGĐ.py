@@ -101,15 +101,20 @@ def them_chu(p, text, bold=False, italic=False, size=13):
     r._element.rPr.rFonts.set(qn('w:eastAsia'), 'Times New Roman')
     return r
     
-
-# <--- BẠN ĐẶT CON TRỎ CHUỘT VÀ DÁN TOÀN BỘ ĐOẠN CODE VÀO CHÍNH GIỮA KHOẢNG TRỐNG NÀY --->
 def tao_phieu_trinh_bytes(du_lieu):
     doc = Document()
+
+    # Thu gọn giãn dòng mặc định toàn bộ phiếu trình để gói gọn trong 1 trang A4
+    style = doc.styles['Normal']
+    style.paragraph_format.line_spacing = 1.05
+    style.paragraph_format.space_before = Pt(0)
+    style.paragraph_format.space_after = Pt(2)
+
     section = doc.sections[0]
     section.page_width = Mm(210)
     section.page_height = Mm(297)
-    section.top_margin = Mm(12)
-    section.bottom_margin = Mm(12)
+    section.top_margin = Mm(10)
+    section.bottom_margin = Mm(10)
     section.left_margin = Mm(20)
     section.right_margin = Mm(15)
 
@@ -130,7 +135,7 @@ def tao_phieu_trinh_bytes(du_lieu):
     can_le_o(c_left, left=10, right=10)
     p = c_left.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_after = Pt(2)
+    p.paragraph_format.space_after = Pt(0)
     if dv["cap_tren"]:
         them_chu(p, dv["cap_tren"], size=11.5)
         p = c_left.add_paragraph()
@@ -142,13 +147,14 @@ def tao_phieu_trinh_bytes(du_lieu):
     p = c_left.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.space_after = Pt(0)
     them_chu(p, "—————————", bold=True, size=10)
 
     c_right = header_table.cell(0, 1)
     can_le_o(c_right, left=10, right=10)
     p = c_right.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_after = Pt(2)
+    p.paragraph_format.space_after = Pt(0)
     them_chu(p, "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM", bold=True, size=11.5)
 
     p = c_right.add_paragraph()
@@ -159,19 +165,22 @@ def tao_phieu_trinh_bytes(du_lieu):
     p = c_right.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(0)
-    p.paragraph_format.space_after = Pt(4)
+    p.paragraph_format.space_after = Pt(2)
     them_chu(p, "———————————————", bold=True, size=10)
 
     p = c_right.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    p.paragraph_format.space_after = Pt(0)
     them_chu(p, f"{dv['dia_danh_phieu']}, ngày {du_lieu['ngay']} tháng {du_lieu['thang']} năm {du_lieu['nam']}", italic=True, size=13)
 
     p_title = doc.add_paragraph()
     p_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_title.paragraph_format.space_before = Pt(6)
+    p_title.paragraph_format.space_before = Pt(4)
+    p_title.paragraph_format.space_after = Pt(2)
     them_chu(p_title, "PHIẾU TRÌNH GIẢI QUYẾT CÔNG VIỆC", bold=True, size=14)
 
     p_kg = doc.add_paragraph()
+
     p_kg.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_kg.paragraph_format.space_after = Pt(8)
     them_chu(p_kg, dv["kinh_gui"], bold=True, size=13)
