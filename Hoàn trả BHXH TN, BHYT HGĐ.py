@@ -108,9 +108,9 @@ def tao_phieu_trinh_bytes(du_lieu):
     section = doc.sections[0]
     section.page_width = Mm(210)
     section.page_height = Mm(297)
-    section.top_margin = Mm(18)
-    section.bottom_margin = Mm(18)
-    section.left_margin = Mm(25)
+    section.top_margin = Mm(12)
+    section.bottom_margin = Mm(12)
+    section.left_margin = Mm(20)
     section.right_margin = Mm(15)
 
     dv = du_lieu["don_vi"]
