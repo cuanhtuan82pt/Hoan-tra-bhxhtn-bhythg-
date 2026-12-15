@@ -194,6 +194,193 @@ def tao_phieu_trinh_bytes(du_lieu):
         them_chu(p_vd, f"Thực hiện hoàn trả tiền BHYT HGĐ {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']}.", size=13)
     else:
         them_chu(p_vd, f"Thực hiện hoàn trả tiền BHXH tự nguyện cho {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']}.", size=13)
+def tao_mau_d11a_ht_bytes(du_lieu):
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "D11a-HT"
+    dv = du_lieu["don_vi"]
+
+    ws.page_setup.orientation = ws.ORIENTATION_LANDSCAPE
+    ws.page_setup.paperSize = ws.PAPERSIZE_A4
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.page_setup.fitToWidth = 1
+    ws.page_setup.fitToHeight = 0
+
+    ws.page_margins.left = 0.5
+    ws.page_margins.right = 0.5
+    ws.page_margins.top = 0.6
+    ws.page_margins.bottom = 0.6
+
+    f_11 = Font(name="Times New Roman", size=11)
+    f_11_b = Font(name="Times New Roman", size=11, bold=True)
+    f_11_i = Font(name="Times New Roman", size=11, italic=True)
+    f_10_b = Font(name="Times New Roman", size=10, bold=True)
+    f_10_i = Font(name="Times New Roman", size=10, italic=True)
+    f_14_b = Font(name="Times New Roman", size=14, bold=True)
+    f_12_i = Font(name="Times New Roman", size=12, italic=True)
+
+    thin = Side(border_style="thin", color="000000")
+    border_all = Border(left=thin, right=thin, top=thin, bottom=thin)
+    align_c = Alignment(horizontal="center", vertical="center", wrap_text=True)
+    align_l = Alignment(horizontal="left", vertical="center", wrap_text=True)
+    align_r = Alignment(horizontal="right", vertical="center", wrap_text=True)
+
+    if dv["cap_tren"]:
+        ws.merge_cells("A1:E1")
+        ws["A1"] = dv["cap_tren"]
+        ws["A1"].font = f_11
+        ws["A1"].alignment = align_c
+        ws.merge_cells("A2:E2")
+        ws["A2"] = dv["ten_don_vi"]
+        ws["A2"].font = f_11_b
+        ws["A2"].alignment = align_c
+    else:
+        ws.merge_cells("A1:E1")
+        ws["A1"] = dv["ten_don_vi"]
+        ws["A1"].font = f_11_b
+        ws["A1"].alignment = align_c
+
+    ws.merge_cells("K1:O1")
+    ws["K1"] = "Mẫu D11a-HT"
+    ws["K1"].font = f_10_b
+    ws["K1"].alignment = align_c
+
+    ws.merge_cells("K2:O2")
+    ws["K2"] = "(Ban hành kèm theo QĐ số 490/QĐ-BHXH\nngày 28/3/2023 của BHXH Việt Nam)"
+    ws["K2"].font = f_10_i
+    ws["K2"].alignment = align_c
+    ws.row_dimensions[1].height = 20
+    ws.row_dimensions[2].height = 30
+
+    ws.merge_cells("A3:O3")
+    ws["A3"] = "BẢNG CHI TIẾT SỐ TIỀN THÙ LAO ĐÃ CHI PHẢI THU HỒI"
+    ws["A3"].font = f_14_b
+    ws["A3"].alignment = align_c
+    ws.row_dimensions[3].height = 28
+
+    ws.merge_cells("A4:O4")
+    ws["A4"] = f"Tháng {du_lieu['tu_thang_bao_cao']} đến tháng {du_lieu['den_thang_bao_cao']}"
+    ws["A4"].font = f_12_i
+    ws["A4"].alignment = align_c
+    ws.row_dimensions[4].height = 22
+
+    ws.row_dimensions[5].height = 10
+
+    headers_row6 = [
+        ("A", "STT"), ("B", "Mã điểm thu"), ("C", "Họ và tên nhân viên thu"),
+        ("D", "Mã số nhân viên thu"), ("E", "Họ và tên người tham gia"),
+        ("F", "Mã số BHXH"), ("G", "Mức đóng"), ("H", "Số tháng giảm"),
+        ("I", "Số tiền hoàn trả NTG"), ("J", "Tỷ lệ % thù lao phải thu hồi"),
+        ("K", "Số tiền thù lao phải thu hồi"), ("L", "Ghi chú"),
+        ("M", "Đợt phát sinh"), ("N", "Đợt phát sinh giảm"), ("O", "Đã hoàn trả")
+    ]
+    ws.row_dimensions[6].height = 48
+    for col, text in headers_row6:
+        ws[f"{col}6"] = text
+        ws[f"{col}6"].font = f_11_b
+        ws[f"{col}6"].alignment = align_c
+
+    headers_row7 = [
+        ("A", "A"), ("B", "B"), ("C", "C"), ("D", "D"), ("E", "E"),
+        ("F", "F"), ("G", "1"), ("H", "2"), ("I", "3"), ("J", "4"),
+        ("K", "5"), ("L", "6"), ("M", "7"), ("N", "8"), ("O", "9")
+    ]
+    ws.row_dimensions[7].height = 22
+    for col, text in headers_row7:
+        ws[f"{col}7"] = text
+        ws[f"{col}7"].font = f_11_b
+        ws[f"{col}7"].alignment = align_c
+
+    ws.row_dimensions[8].height = 24
+    ws["A8"] = "I"
+    ws["A8"].font = f_11_b
+    ws["A8"].alignment = align_c
+    ws.merge_cells("B8:O8")
+    ws["B8"] = "BHYT Hộ gia đình" if du_lieu["loai_ho_so"] == "BHYT" else "BHXH Tự Nguyện"
+    ws["B8"].font = f_11_b
+    ws["B8"].alignment = align_l
+
+    ws.row_dimensions[9].height = 28
+    ws["A9"] = 1
+    ws["B9"] = du_lieu["ma_diem_thu"]
+    ws["E9"] = du_lieu["ho_ten"]
+    ws["F9"] = du_lieu["ma_so_bhxh"]
+    ws["G9"] = du_lieu["muc_dong"]
+    ws["H9"] = du_lieu["so_thang_giam_d11"]
+    ws["I9"] = du_lieu["so_tien_hoan"]
+    ws["J9"] = du_lieu["ty_le_thu_lao"] / 100.0
+    ws["K9"] = "=ROUND(I9*J9, 0)"
+    ws["M9"] = du_lieu["dot_phat_sinh"]
+    ws["N9"] = du_lieu["dot_giam"]
+
+    for col in ["A", "B", "F", "H", "M", "N"]:
+        ws[f"{col}9"].alignment = align_c
+        ws[f"{col}9"].font = f_11
+    ws["E9"].alignment = align_l
+    ws["E9"].font = f_11
+    for col in ["G", "I", "K"]:
+        ws[f"{col}9"].number_format = "#,##0"
+        ws[f"{col}9"].alignment = align_r
+        ws[f"{col}9"].font = f_11
+    ws["J9"].number_format = "0.0%" if du_lieu["loai_ho_so"] == "BHYT" else "0%"
+    ws["J9"].alignment = align_r
+    ws["J9"].font = f_11
+
+    ws.row_dimensions[10].height = 26
+    ws.merge_cells("A10:F10")
+    ws["A10"] = "Tổng cộng:"
+    ws["A10"].font = f_11_b
+    ws["A10"].alignment = align_c
+    ws["I10"] = "=SUM(I9:I9)"
+    ws["I10"].font = f_11_b
+    ws["I10"].alignment = align_r
+    ws["I10"].number_format = "#,##0"
+    ws["K10"] = "=SUM(K9:K9)"
+    ws["K10"].font = f_11_b
+    ws["K10"].alignment = align_r
+    ws["K10"].number_format = "#,##0"
+
+    cols_active = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"]
+    for r in range(6, 11):
+        for c in cols_active:
+            ws[f"{c}{r}"].border = border_all
+
+    ws.row_dimensions[11].height = 12
+
+    ws.merge_cells("K12:O12")
+    ws["K12"] = f"{dv['dia_danh_bieu']}, ngày {du_lieu['ngay']} tháng {du_lieu['thang']} năm {du_lieu['nam']}"
+    ws["K12"].font = f_11_i
+    ws["K12"].alignment = align_c
+    ws.row_dimensions[12].height = 20
+
+    ws.merge_cells("B13:E13")
+    ws["B13"] = "NGƯỜI LẬP BIỂU"
+    ws["B13"].font = f_11_b
+    ws["B13"].alignment = align_c
+
+    ws.merge_cells("K13:O14")
+    ws["K13"] = dv["chuc_danh_ky"]
+    ws["K13"].font = f_11_b
+    ws["K13"].alignment = align_c
+
+    ws.merge_cells("B19:E19")
+    ws["B19"] = du_lieu["nguoi_lap"]
+    ws["B19"].font = f_11_b
+    ws["B19"].alignment = align_c
+
+    ws.merge_cells("K19:O19")
+    ws["K19"] = du_lieu["pho_giam_doc"]
+    ws["K19"].font = f_11_b
+    ws["K19"].alignment = align_c
+
+    col_widths = {"A": 5, "B": 11, "C": 14, "D": 12, "E": 20, "F": 15, "G": 12, "H": 10, "I": 13, "J": 12, "K": 13, "L": 10, "M": 16, "N": 16, "O": 9}
+    for col, width in col_widths.items():
+        ws.column_dimensions[col].width = width
+
+    buf = io.BytesIO()
+    wb.save(buf)
+    buf.seek(0)
+    return buf.getvalue()
 
     main_table = doc.add_table(rows=2, cols=2)
     main_table.alignment = WD_TABLE_ALIGNMENT.CENTER
