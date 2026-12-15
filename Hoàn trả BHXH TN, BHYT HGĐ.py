@@ -476,7 +476,7 @@ def tao_mau_d11a_ht_bytes(du_lieu):
     buf = io.BytesIO()
     wb.save(buf)
     buf.seek(0)
-    def tao_mau_c16_ts_bytes(du_lieu):
+def tao_mau_c16_ts_bytes(du_lieu):
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "C16-TS"
