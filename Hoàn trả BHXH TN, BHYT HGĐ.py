@@ -194,8 +194,7 @@ def tao_phieu_trinh_bytes(du_lieu):
         them_chu(p_vd, f"Thực hiện hoàn trả tiền BHYT HGĐ {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']}.", size=13)
     else:
         them_chu(p_vd, f"Thực hiện hoàn trả tiền BHXH tự nguyện cho {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']}.", size=13)
-def tao_mau_d11a_ht_bytes(du_lieu):
-        main_table = doc.add_table(rows=2, cols=2)
+main_table = doc.add_table(rows=2, cols=2)
     main_table.alignment = WD_TABLE_ALIGNMENT.CENTER
     main_table.autofit = False
 
@@ -288,8 +287,8 @@ def tao_mau_d11a_ht_bytes(du_lieu):
     buf.seek(0)
     return buf.getvalue()
 
-
-    wb = openpyxl.Workbook()
+def tao_mau_d11a_ht_bytes(du_lieu):
+wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "D11a-HT"
     dv = du_lieu["don_vi"]
