@@ -470,14 +470,13 @@ def tao_mau_d11a_ht_bytes(du_lieu):
     ws["K19"].alignment = align_c
 
     col_widths = {"A": 5, "B": 11, "C": 14, "D": 12, "E": 20, "F": 15, "G": 12, "H": 10, "I": 13, "J": 12, "K": 13, "L": 10, "M": 16, "N": 16, "O": 9}
-      for col, width in col_widths.items():
-        ws.column_dimensions[col].width = width
+    for col, width in col_widths.items():
+    ws.column_dimensions[col].width = width
 
     buf = io.BytesIO()
     wb.save(buf)
     buf.seek(0)
     return buf.getvalue()
-
 def tao_mau_c16_ts_bytes(du_lieu):
     wb = openpyxl.Workbook()
     ws = wb.active
