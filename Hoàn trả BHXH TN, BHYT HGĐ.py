@@ -202,7 +202,7 @@ def tao_phieu_trinh_bytes(du_lieu):
     can_le_o(cell_1, top=100, bottom=100, left=130, right=130)
 
     p1 = cell_1.paragraphs[0]
-    them_chu(p1, "1. Tóm tắt nội dung.", bold=True, size=13)
+    them_chu(p1, "1. Tóm tắt nội dung.", run.bold=True, size=13)
 
     p2 = cell_1.add_paragraph()
     p2.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -231,7 +231,7 @@ def tao_phieu_trinh_bytes(du_lieu):
     can_le_o(cell_2, top=100, bottom=100, left=130, right=130)
 
     p4 = cell_2.paragraphs[0]
-    them_chu(p4, "2. Đề xuất của Chuyên viên", bold=True, size=13)
+    them_chu(p4, "2. Đề xuất của Chuyên viên", run.bold=True, size=13)
 
     p5 = cell_2.add_paragraph()
     p5.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -274,9 +274,9 @@ def tao_phieu_trinh_bytes(du_lieu):
 
     p_yk = cell_yk.paragraphs[0]
     p_yk.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    them_chu(p_yk, "3. Ý kiến của Phó Giám đốc", bold=True, size=13)
+    them_chu(p_yk, "3. Ý kiến của Phó Giám đốc", run.bold=True, size=13)
 
-    for _ in range(11):
+    for _ in range(6):
         cell_yk.add_paragraph()
 
     p_ky = cell_yk.add_paragraph()
