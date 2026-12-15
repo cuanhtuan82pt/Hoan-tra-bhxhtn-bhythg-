@@ -281,7 +281,7 @@ def tao_phieu_trinh_bytes(du_lieu):
     p_yk.alignment = WD_ALIGN_PARAGRAPH.CENTER
     them_chu(p_yk, "3. Ý kiến của Phó Giám đốc", bold=True, size=13)
 
-    for _ in range(6):
+    for _ in range(8):
         cell_yk.add_paragraph()
 
     p_ky = cell_yk.add_paragraph()
@@ -733,7 +733,7 @@ with st.form("form_hoan_tra"):
     ten_ngan_hang = k3.text_input("Tên ngân hàng", value=str(row_data.get("Ten_ngan_hang", "Vietinbank" if is_bhyt else "techcombank chi nhánh vĩnh yên")))
 
     
-    s1, s2 = st.columns(2)
+    s1, s2 = st.columns(6)
     nguoi_lap = s1.text_input("Chuyên viên lập biểu", value="Cù Anh Tuấn")
     pho_giam_doc = s2.text_input("Phó Giám đốc / Lãnh đạo ký duyệt", value="Hoàng Trọng Lâm")
 
