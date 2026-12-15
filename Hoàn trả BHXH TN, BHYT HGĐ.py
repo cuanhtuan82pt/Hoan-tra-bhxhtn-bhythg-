@@ -47,15 +47,7 @@ CAU_HINH_DON_VI = {
         "dia_danh_phieu": "Phú Thọ",
         "dia_danh_bieu": "Phú Thọ",
         "chuc_danh_ky": "KT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC"
-    },
-    "Bảo hiểm xã hội Việt Nam": {
-        "cap_tren": "",
-        "ten_don_vi": "BẢO HIỂM XÃ HỘI VIỆT NAM",
-        "ten_ngan": "BHXH Việt Nam",
-        "kinh_gui": "Kính gửi: Phó Tổng Giám đốc BHXH Việt Nam.",
-        "dia_danh_phieu": "Hà Nội",
-        "dia_danh_bieu": "Hà Nội",
-        "chuc_danh_ky": "KT. TỔNG GIÁM ĐỐC\nPHÓ TỔNG GIÁM ĐỐC"
+    
     }
 }
 
