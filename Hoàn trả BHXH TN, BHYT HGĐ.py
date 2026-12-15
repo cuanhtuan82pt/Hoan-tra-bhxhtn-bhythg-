@@ -195,6 +195,7 @@ def tao_phieu_trinh_bytes(du_lieu):
     else:
         them_chu(p_vd, f"Thực hiện hoàn trả tiền BHXH tự nguyện cho {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']}.", size=13)
     main_table = doc.add_table(rows=2, cols=2)
+    main_table.style = 'Table Grid'
     main_table.alignment = WD_TABLE_ALIGNMENT.CENTER
     main_table.autofit = False
     main_table.columns[0].width = Mm(105)
