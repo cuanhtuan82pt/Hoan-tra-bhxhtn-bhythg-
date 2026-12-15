@@ -298,10 +298,11 @@ def tao_mau_d11a_ht_bytes(du_lieu):
     ws.page_setup.fitToWidth = 1
     ws.page_setup.fitToHeight = 0
 
-    ws.page_margins.left = 0.5
-    ws.page_margins.right = 0.5
-    ws.page_margins.top = 0.6
-    ws.page_margins.bottom = 0.6
+    # Thiết lập lề trang cân đối giữa tờ A4 giống Mẫu C16-TS
+    ws.page_margins.left = 0.55
+    ws.page_margins.right = 0.55
+    ws.page_margins.top = 0.65
+    ws.page_margins.bottom = 0.65
 
     f_11 = Font(name="Times New Roman", size=11)
     f_11_b = Font(name="Times New Roman", size=11, bold=True)
@@ -317,6 +318,7 @@ def tao_mau_d11a_ht_bytes(du_lieu):
     align_l = Alignment(horizontal="left", vertical="center", wrap_text=True)
     align_r = Alignment(horizontal="right", vertical="center", wrap_text=True)
 
+    # Căn giữa khối tên cơ quan bên trái giống Mẫu C16-TS
     if dv["cap_tren"]:
         ws.merge_cells("A1:E1")
         ws["A1"] = dv["cap_tren"]
@@ -356,6 +358,7 @@ def tao_mau_d11a_ht_bytes(du_lieu):
     ws["A4"].alignment = align_c
     ws.row_dimensions[4].height = 22
 
+    # Hàng đệm tạo khoảng thoáng trước bảng
     ws.row_dimensions[5].height = 10
 
     headers_row6 = [
@@ -383,7 +386,7 @@ def tao_mau_d11a_ht_bytes(du_lieu):
         ws[f"{col}7"].font = f_11_b
         ws[f"{col}7"].alignment = align_c
 
-    ws.row_dimensions[8].height = 24
+    ws.row_dimensions[8].height = 26
     ws["A8"] = "I"
     ws["A8"].font = f_11_b
     ws["A8"].alignment = align_c
@@ -392,7 +395,7 @@ def tao_mau_d11a_ht_bytes(du_lieu):
     ws["B8"].font = f_11_b
     ws["B8"].alignment = align_l
 
-    ws.row_dimensions[9].height = 28
+    ws.row_dimensions[9].height = 32
     ws["A9"] = 1
     ws["B9"] = du_lieu["ma_diem_thu"]
     ws["E9"] = du_lieu["ho_ten"]
@@ -418,7 +421,7 @@ def tao_mau_d11a_ht_bytes(du_lieu):
     ws["J9"].alignment = align_r
     ws["J9"].font = f_11
 
-    ws.row_dimensions[10].height = 26
+    ws.row_dimensions[10].height = 28
     ws.merge_cells("A10:F10")
     ws["A10"] = "Tổng cộng:"
     ws["A10"].font = f_11_b
@@ -437,13 +440,14 @@ def tao_mau_d11a_ht_bytes(du_lieu):
         for c in cols_active:
             ws[f"{c}{r}"].border = border_all
 
-    ws.row_dimensions[11].height = 12
+    # Hàng đệm tạo khoảng cách thoáng giữa bảng và ngày tháng ký duyệt
+    ws.row_dimensions[11].height = 14
 
     ws.merge_cells("K12:O12")
     ws["K12"] = f"{dv['dia_danh_bieu']}, ngày {du_lieu['ngay']} tháng {du_lieu['thang']} năm {du_lieu['nam']}"
     ws["K12"].font = f_11_i
     ws["K12"].alignment = align_c
-    ws.row_dimensions[12].height = 20
+    ws.row_dimensions[12].height = 22
 
     ws.merge_cells("B13:E13")
     ws["B13"] = "NGƯỜI LẬP BIỂU"
