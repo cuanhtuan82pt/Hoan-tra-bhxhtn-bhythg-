@@ -100,9 +100,7 @@ def them_chu(p, text, bold=False, italic=False, size=13):
     r.font.size = Pt(size)
     r._element.rPr.rFonts.set(qn('w:eastAsia'), 'Times New Roman')
     return r
-def them_chu(p, text, bold=False, italic=False, size=13):
-    r = p.add_run(text)
-    return r
+    
 
 # <--- BẠN ĐẶT CON TRỎ CHUỘT VÀ DÁN TOÀN BỘ ĐOẠN CODE VÀO CHÍNH GIỮA KHOẢNG TRỐNG NÀY --->
 def tao_phieu_trinh_bytes(du_lieu):
@@ -274,7 +272,7 @@ def tao_phieu_trinh_bytes(du_lieu):
 
     p_yk = cell_yk.paragraphs[0]
     p_yk.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    them_chu(p_yk, "3. tóm tắt nội dung", bold=True, size=13)
+    them_chu(p_yk, "3. Ý kiến của Phó Giám đốc", bold=True, size=13)
 
     for _ in range(6):
         cell_yk.add_paragraph()
