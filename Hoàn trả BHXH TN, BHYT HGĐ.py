@@ -808,7 +808,9 @@ with st.form("form_hoan_tra"):
     ngay = c1.text_input("Ngày lập", value="03" if is_bhyt else "01")
     thang = c2.text_input("Tháng lập", value="12")
     nam = c3.text_input("Năm lập", value="2026")
-    danh_xung = c4.selectbox("Danh xưng", ["ông", "bà"], index=0 if is_bhyt else 1)
+    dx_tu_excel = str(row_data.get("Danh xưng", "ông" if is_bhyt else "bà")).strip().lower()
+    idx_dx = 0 if dx_tu_excel == "ông" else 1
+    danh_xung = c4.selectbox("Danh xưng", ["ông", "bà"], index=idx_dx)
     c5, c6, c7, c8 = st.columns(4)
     ho_ten = c5.text_input("Họ và tên người tham gia", value=str(row_data.get("Ho_ten", "Nguyễn Chí Luận" if is_bhyt else "Hà Thị Khánh")))
     ma_so_bhxh = c6.text_input("Mã số BHXH / CCCD", value=str(row_data.get("Ma_so_BHXH", "025081005289" if is_bhyt else "025176013531")))
