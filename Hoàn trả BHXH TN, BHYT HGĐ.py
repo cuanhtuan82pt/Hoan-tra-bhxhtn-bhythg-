@@ -828,6 +828,8 @@ with st.form("form_hoan_tra"):
             "theo phương thức đóng 03 tháng",
             "theo phương thức đóng 06 tháng",
             "theo phương thức đóng 12 tháng",
+            "theo phương thức đóng 24 tháng",
+            "theo phương thức đóng 36 tháng",
             "theo phương thức đóng một lần cho nhiều năm về sau (60 tháng)"
         ]
         # Tự động khớp nếu có cột Phuong_thuc_dong trong file Excel, mặc định chọn 12 tháng (index=3)
