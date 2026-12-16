@@ -48,6 +48,7 @@ CAU_HINH_DON_VI = {
         "dia_danh_bieu": "Phú Thọ",
         "chuc_danh_ky": "KT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC"
     }
+ }
 
 def doc_tien_bang_chu(so_tien):
     return num2words(so_tien, lang='vi').capitalize() + " đồng"
