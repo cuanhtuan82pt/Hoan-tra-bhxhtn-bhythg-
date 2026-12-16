@@ -30,6 +30,15 @@ CAU_HINH_DON_VI = {
         "dia_danh_bieu": "Phù Ninh",
         "chuc_danh_ky": "KT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC"
     },
+     "Bảo hiểm xã hội cơ sở Phú Thọ": {
+        "cap_tren": "BẢO HIỂM XÃ HỘI TỈNH PHÚ THỌ",
+        "ten_don_vi": "BẢO HIỂM XÃ HỘI CƠ SỞ PHÚ THỌ",
+        "ten_ngan": "BHXH cơ sở Phú Thọ",
+        "kinh_gui": "Kính gửi: Phó Giám đốc Cơ sở Y tế Phú Thọ.",
+        "dia_danh_phieu": "Phú Thọ",
+        "dia_danh_bieu": "Phú Thọ",
+        "chuc_danh_ky": "KT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC"
+    },
     "Bảo hiểm xã hội cơ sở Lâm Thao": {
         "cap_tren": "BẢO HIỂM XÃ HỘI TỈNH PHÚ THỌ",
         "ten_don_vi": "BẢO HIỂM XÃ HỘI CƠ SỞ LÂM THAO",
