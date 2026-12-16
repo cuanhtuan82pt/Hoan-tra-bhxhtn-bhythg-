@@ -876,16 +876,18 @@ with st.form("form_hoan_tra"):
     ten_ngan_hang = k3.text_input("Tên ngân hàng", value=str(row_data.get("Ten_ngan_hang", "Vietinbank" if is_bhyt else "techcombank chi nhánh vĩnh yên")))
 
     
-    s1, s2 = st.columns(2)
+    s1, s2, s3 = st.columns([2, 1, 2])
     nguoi_lap = s1.text_input("Chuyên viên lập biểu", value="Cù Anh Tuấn")
-    pho_giam_doc = s2.text_input("Phó Giám đốc / Lãnh đạo ký duyệt", value="Hoàng Trọng Lâm")
+    danh_xung_lanh_dao = s2.selectbox("Danh xưng", ["Ông", "Bà"], index=0)
+    pho_giam_doc = s3.text_input("Phó Giám đốc / Lãnh đạo ký duyệt", value="Hoàng Trọng Lâm")
 
     submitted = st.form_submit_button("✅ TẠO TRỌN BỘ HỒ SƠ PDF & EXCEL", use_container_width=True)
 
 if submitted:
-    du_lieu = {
+     du_lieu = {
         "don_vi": thong_tin_dv,
         "loai_ho_so": "BHYT" if is_bhyt else "BHXHTN",
+        "danh_xung_lanh_dao": danh_xung_lanh_dao,
         "ngay": ngay,
         "thang": thang,
         "nam": nam,
