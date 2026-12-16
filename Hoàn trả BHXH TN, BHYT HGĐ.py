@@ -21,15 +21,6 @@ st.set_page_config(page_title="Hệ thống Xuất Hồ Sơ Hoàn Trả BHXH/BHY
 
 
 CAU_HINH_DON_VI = {
-    "Bảo hiểm xã hội cơ sở Lâm Thao": {
-        "cap_tren": "BẢO HIỂM XÃ HỘI TỈNH PHÚ THỌ",
-        "ten_don_vi": "BẢO HIỂM XÃ HỘI CƠ SỞ LÂM THAO",
-        "ten_ngan": "BHXH cơ sở Lâm Thao",
-        "kinh_gui": "Kính gửi: Phó Giám đốc BHXH Cơ sở Lâm Thao.",
-        "dia_danh_phieu": "Lâm Thao",
-        "dia_danh_bieu": "Lâm Thao",
-        "chuc_danh_ky": "KT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC"
-    },
     "Bảo hiểm xã hội cơ sở Phù Ninh": {
         "cap_tren": "BẢO HIỂM XÃ HỘI TỈNH PHÚ THỌ",
         "ten_don_vi": "BẢO HIỂM XÃ HỘI CƠ SỞ PHÙ NINH",
@@ -38,7 +29,14 @@ CAU_HINH_DON_VI = {
         "dia_danh_phieu": "Phù Ninh",
         "dia_danh_bieu": "Phù Ninh",
         "chuc_danh_ky": "KT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC"
-    },
+    "Bảo hiểm xã hội cơ sở Lâm Thao": {
+        "cap_tren": "BẢO HIỂM XÃ HỘI TỈNH PHÚ THỌ",
+        "ten_don_vi": "BẢO HIỂM XÃ HỘI CƠ SỞ LÂM THAO",
+        "ten_ngan": "BHXH cơ sở Lâm Thao",
+        "kinh_gui": "Kính gửi: Phó Giám đốc BHXH Cơ sở Lâm Thao.",
+        "dia_danh_phieu": "Lâm Thao",
+        "dia_danh_bieu": "Lâm Thao",
+        "chuc_danh_ky": "KT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC"
     "Bảo hiểm xã hội tỉnh Phú Thọ": {
         "cap_tren": "BẢO HIỂM XÃ HỘI VIỆT NAM",
         "ten_don_vi": "BẢO HIỂM XÃ HỘI TỈNH PHÚ THỌ",
