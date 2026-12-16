@@ -254,7 +254,8 @@ def tao_phieu_trinh_bytes(du_lieu):
         p6.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         p6.paragraph_format.first_line_indent = Mm(8)
         p6.paragraph_format.space_before = Pt(2)
-        them_chu(p6, "Kính trình Ông Phó Giám đốc phê duyệt hoàn trả tiền đóng BHYT hộ gia đình cho người tham gia theo quy định./.", italic=True, size=13)
+        them_chu(p6, f"Kính trình {du_lieu.get('danh_xung_lanh_dao', 'Ông')} Phó Giám đốc phê duyệt hoàn trả tiền đóng BHYT hộ gia đình cho người tham gia theo quy định./.", italic=True, size=13)
+
     else:
         them_chu(p5, f"Căn cứ quy định tại Điểm e Khoản 2 Điều 2 Quyết định 366/QĐ-BHXH ngày 29/04/2026 của Bảo hiểm xã hội Việt Nam ban hành Quy trình thu BHXH, BHYT, BHTN, BHTNLĐ-BNN, quản lý sổ BHXH, thẻ BHYT; bộ phận quản lý Thu và phát triển người tham gia xác định {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']} đủ điều kiện hoàn trả tiền đóng BHXH tự nguyện với số tiền là: {tien_so} đồng (Bằng chữ: ", size=13)
         them_chu(p5, tien_chu, italic=True, size=13)
@@ -263,7 +264,8 @@ def tao_phieu_trinh_bytes(du_lieu):
         p6.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         p6.paragraph_format.first_line_indent = Mm(8)
         p6.paragraph_format.space_before = Pt(2)
-        them_chu(p6, "Kính trình Ông Phó Giám đốc phê duyệt hoàn trả tiền đóng BHXH tự nguyện cho người tham gia theo quy định./.", italic=True, size=13)
+        them_chu(p6, f"Kính trình {du_lieu.get('danh_xung_lanh_dao', 'Ông')} Phó Giám đốc phê duyệt hoàn trả tiền đóng BHXH tự nguyện cho người tham gia theo quy định./.", italic=True, size=13)
+
 
     p_cv = cell_2.add_paragraph()
     p_cv.alignment = WD_ALIGN_PARAGRAPH.CENTER
