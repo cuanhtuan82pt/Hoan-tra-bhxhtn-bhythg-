@@ -718,6 +718,7 @@ st.download_button(
 uploaded_file = st.file_uploader("Chọn file Excel (.xlsx) đã nhập dữ liệu để tự động điền:", type=["xlsx"])
 
 row_data = {}
+ds_nguoi_chon = []
 if uploaded_file is not None:
     df_up = pd.read_excel(uploaded_file, dtype={"Ma_so_BHXH": str, "So_tai_khoan": str, "Dot_phat_sinh": str, "Dot_giam": str})
     
@@ -727,11 +728,46 @@ if uploaded_file is not None:
             df_up[col_ngay] = df_up[col_ngay].apply(
                 lambda x: x.strftime("%d/%m/%Y") if hasattr(x, "strftime") else str(x).split(" ")[0]
             )
-            
-    if not df_up.empty:
-        chon_nguoi = st.selectbox("Chọn người tham gia từ file vừa tải lên:", df_up["Ho_ten"].tolist())
-        row_data = df_up[df_up["Ho_ten"] == chon_nguoi].iloc[0].to_dict()
-        st.info(f"Đã nạp dữ liệu của **{chon_nguoi}** vào biểu mẫu bên dưới!")
+         if not df_up.empty:
+        st.info(f"📋 Đã đọc được **{len(df_up)} người** từ file Excel. Tích chọn những người muốn ép vào hồ sơ bên dưới:")
+        df_hien_thi = df_up.copy()
+        df_hien_thi.insert(0, "Chọn", True)
+
+        df_da_sua = st.data_editor(
+            df_hien_thi,
+            hide_index=True,
+            use_container_width=True,
+            column_config={"Chọn": st.column_config.CheckboxColumn("Chọn ép hồ sơ", default=True)}
+        )
+
+        df_loc = df_da_sua[df_da_sua["Chọn"] == True].drop(columns=["Chọn"])
+        st.success(f"✅ Đang chọn **{len(df_loc)} người** để tạo hồ sơ hoàn trả.")
+
+        if not df_loc.empty:
+            row_data = df_loc.iloc[0].to_dict()
+            for _, r in df_loc.iterrows():
+                ds_nguoi_chon.append({
+                    "ho_ten": str(r.get("Ho_ten", "")).strip(),
+                    "danh_xung": str(r.get("Danh_xung", "ông" if is_bhyt else "bà")).strip().lower(),
+                    "ma_so_bhxh": str(r.get("Ma_so_BHXH", "")).strip(),
+                    "so_ho_so": str(r.get("So_ho_so", "")).strip(),
+                    "ma_diem_thu": str(r.get("Ma_diem_thu", "")).strip(),
+                    "tu_thoi_gian": str(r.get("Tu_thoi_gian", "")).strip(),
+                    "den_thoi_gian": str(r.get("Den_thoi_gian", "")).strip(),
+                    "thang_trung": str(r.get("Thang_trung", "")).strip(),
+                    "so_thang_hoan_so": int(r.get("So_thang_hoan", 0)),
+                    "so_thang_hoan_word": f"{int(r.get('So_thang_hoan', 0)):02d}",
+                    "muc_dong": int(r.get("Muc_dong", 0)),
+                    "so_tien_hoan": int(r.get("So_tien_hoan", 0)),
+                    "so_thang_giam_d11": int(r.get("So_thang_giam_D11", 0)),
+                    "ty_le_thu_lao": float(r.get("Ty_le_thu_lao", 0)),
+                    "dot_phat_sinh": str(r.get("Dot_phat_sinh", "")).strip(),
+                    "dot_giam": str(r.get("Dot_giam", "")).strip(),
+                    "nguoi_thu_huong": str(r.get("Nguoi_thu_huong", r.get("Ho_ten", ""))).strip(),
+                    "so_tai_khoan": str(r.get("So_tai_khoan", "")).strip(),
+                    "ten_ngan_hang": str(r.get("Ten_ngan_hang", "")).strip(),
+                })
+
 
 with st.form("form_hoan_tra"):
     st.subheader("1. Thông tin chung & Người tham gia")
