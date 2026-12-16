@@ -25,7 +25,7 @@ CAU_HINH_DON_VI = {
         "cap_tren": "BẢO HIỂM XÃ HỘI TỈNH PHÚ THỌ",
         "ten_don_vi": "BẢO HIỂM XÃ HỘI CƠ SỞ PHÙ NINH",
         "ten_ngan": "BHXH cơ sở Phù Ninh",
-        "kinh_gui": "Kính gửi: Phó Giám đốc Cơ sở Y tế Phù Ninh.",
+        "kinh_gui": "Kính gửi: Phó Giám đốc Cơ sở Phù Ninh.",
         "dia_danh_phieu": "Phù Ninh",
         "dia_danh_bieu": "Phù Ninh",
         "chuc_danh_ky": "KT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC"
@@ -34,7 +34,7 @@ CAU_HINH_DON_VI = {
         "cap_tren": "BẢO HIỂM XÃ HỘI TỈNH PHÚ THỌ",
         "ten_don_vi": "BẢO HIỂM XÃ HỘI CƠ SỞ PHÚ THỌ",
         "ten_ngan": "BHXH cơ sở Phú Thọ",
-        "kinh_gui": "Kính gửi: Phó Giám đốc Cơ sở Y tế Phú Thọ.",
+        "kinh_gui": "Kính gửi: Phó Giám đốc Cơ sở Phú Thọ.",
         "dia_danh_phieu": "Phú Thọ",
         "dia_danh_bieu": "Phú Thọ",
         "chuc_danh_ky": "KT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC"
@@ -52,7 +52,7 @@ CAU_HINH_DON_VI = {
         "cap_tren": "BẢO HIỂM XÃ HỘI VIỆT NAM",
         "ten_don_vi": "BẢO HIỂM XÃ HỘI TỈNH PHÚ THỌ",
         "ten_ngan": "BHXH tỉnh Phú Thọ",
-        "kinh_gui": "Kính gửi: Phó Giám đốc Bệnh viện tỉnh Phú Thọ.",
+        "kinh_gui": "Kính gửi: Phó Giám đốc tỉnh Phú Thọ.",
         "dia_danh_phieu": "Phú Thọ",
         "dia_danh_bieu": "Phú Thọ",
         "chuc_danh_ky": "KT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC"
