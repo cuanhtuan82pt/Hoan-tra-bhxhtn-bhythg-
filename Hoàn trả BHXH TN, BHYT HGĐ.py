@@ -405,79 +405,96 @@ def tao_mau_d11a_ht_bytes(du_lieu):
     ws["B8"].font = f_11_b
     ws["B8"].alignment = align_l
 
-    ws.row_dimensions[9].height = 32
-    ws["A9"] = 1
-    ws["B9"] = du_lieu["ma_diem_thu"]
-    ws["E9"] = du_lieu["ho_ten"]
-    ws["F9"] = du_lieu["ma_so_bhxh"]
-    ws["G9"] = du_lieu["muc_dong"]
-    ws["H9"] = du_lieu["so_thang_giam_d11"]
-    ws["I9"] = du_lieu["so_tien_hoan"]
-    ws["J9"] = du_lieu["ty_le_thu_lao"] / 100.0
-    ws["K9"] = "=ROUND(I9*J9, 0)"
-    ws["M9"] = du_lieu["dot_phat_sinh"]
-    ws["N9"] = du_lieu["dot_giam"]
+       # --- VÒNG LẶP GHI DỮ LIỆU TỪNG NGƯỜI (BẮT ĐẦU TỪ HÀNG 9) ---
+    ds_nguoi = du_lieu.get("ds_nguoi", [du_lieu])
+    start_row = 9
+    for idx, item in enumerate(ds_nguoi):
+        r = start_row + idx
+        ws.row_dimensions[r].height = 36
+        ws[f"A{r}"] = idx + 1
+        ws[f"B{r}"] = item["ma_diem_thu"]
+        ws[f"E{r}"] = item["ho_ten"]
+        ws[f"F{r}"] = item["ma_so_bhxh"]
+        ws[f"G{r}"] = int(item["muc_dong"])
+        ws[f"H{r}"] = int(item["so_thang_giam_d11"])
+        ws[f"I{r}"] = int(item["so_tien_hoan"])
+        ws[f"J{r}"] = float(item["ty_le_thu_lao"]) / 100.0
+        ws[f"K{r}"] = f"=ROUND(I{r}*J{r}, 0)"
+        ws[f"M{r}"] = item["dot_phat_sinh"]
+        ws[f"N{r}"] = item["dot_giam"]
 
-    for col in ["A", "B", "F", "H", "M", "N"]:
-        ws[f"{col}9"].alignment = align_c
-        ws[f"{col}9"].font = f_11
-    ws["E9"].alignment = align_l
-    ws["E9"].font = f_11
-    for col in ["G", "I", "K"]:
-        ws[f"{col}9"].number_format = "#,##0"
-        ws[f"{col}9"].alignment = align_r
-        ws[f"{col}9"].font = f_11
-    ws["J9"].number_format = "0.0%" if du_lieu["loai_ho_so"] == "BHYT" else "0%"
-    ws["J9"].alignment = align_r
-    ws["J9"].font = f_11
+        for col in ["A", "B", "F", "H", "M", "N"]:
+            ws[f"{col}{r}"].alignment = align_c
+            ws[f"{col}{r}"].font = f_11
+        ws[f"E{r}"].alignment = align_l
+        ws[f"E{r}"].font = f_11
+        for col in ["G", "I", "K"]:
+            ws[f"{col}{r}"].number_format = "#,##0"
+            ws[f"{col}{r}"].alignment = align_r
+            ws[f"{col}{r}"].font = f_11
+        ws[f"J{r}"].number_format = "0.0%" if du_lieu["loai_ho_so"] == "BHYT" else "0%"
+        ws[f"J{r}"].alignment = align_r
+        ws[f"J{r}"].font = f_11
 
-    ws.row_dimensions[10].height = 28
-    ws.merge_cells("A10:F10")
-    ws["A10"] = "Tổng cộng:"
-    ws["A10"].font = f_11_b
-    ws["A10"].alignment = align_c
-    ws["I10"] = "=SUM(I9:I9)"
-    ws["I10"].font = f_11_b
-    ws["I10"].alignment = align_r
-    ws["I10"].number_format = "#,##0"
-    ws["K10"] = "=SUM(K9:K9)"
-    ws["K10"].font = f_11_b
-    ws["K10"].alignment = align_r
-    ws["K10"].number_format = "#,##0"
+    end_data_row = start_row + len(ds_nguoi) - 1
+    sum_row = end_data_row + 1
+
+    # --- DÒNG TỔNG CỘNG ĐỘNG ---
+    ws.row_dimensions[sum_row].height = 28
+    ws.merge_cells(f"A{sum_row}:F{sum_row}")
+    ws[f"A{sum_row}"] = "Tổng cộng:"
+    ws[f"A{sum_row}"].font = f_11_b
+    ws[f"A{sum_row}"].alignment = align_c
+
+    ws[f"I{sum_row}"] = f"=SUM(I{start_row}:I{end_data_row})"
+    ws[f"I{sum_row}"].font = f_11_b
+    ws[f"I{sum_row}"].alignment = align_r
+    ws[f"I{sum_row}"].number_format = "#,##0"
+
+    ws[f"K{sum_row}"] = f"=SUM(K{start_row}:K{end_data_row})"
+    ws[f"K{sum_row}"].font = f_11_b
+    ws[f"K{sum_row}"].alignment = align_r
+    ws[f"K{sum_row}"].number_format = "#,##0"
 
     cols_active = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"]
-    for r in range(6, 11):
+    for r in range(6, sum_row + 1):
         for c in cols_active:
             ws[f"{c}{r}"].border = border_all
 
-    # Hàng đệm tạo khoảng cách thoáng giữa bảng và ngày tháng ký duyệt
-    ws.row_dimensions[11].height = 14
+    # --- PHẦN NGÀY THÁNG VÀ CHỮ KÝ TỰ ĐỘNG DỊCH XUỐNG ---
+    r_space = sum_row + 1
+    r_date = sum_row + 2
+    r_title_ky = sum_row + 3
+    r_title_ky_end = sum_row + 4
+    r_name_ky = sum_row + 9
 
-    ws.merge_cells("K12:O12")
-    ws["K12"] = f"{dv['dia_danh_bieu']}, ngày {du_lieu['ngay']} tháng {du_lieu['thang']} năm {du_lieu['nam']}"
-    ws["K12"].font = f_11_i
-    ws["K12"].alignment = align_c
-    ws.row_dimensions[12].height = 22
+    ws.row_dimensions[r_space].height = 14
 
-    ws.merge_cells("B13:E13")
-    ws["B13"] = "NGƯỜI LẬP BIỂU"
-    ws["B13"].font = f_11_b
-    ws["B13"].alignment = align_c
+    ws.merge_cells(f"K{r_date}:O{r_date}")
+    ws[f"K{r_date}"] = f"{dv['dia_danh_bieu']}, ngày {du_lieu['ngay']} tháng {du_lieu['thang']} năm {du_lieu['nam']}"
+    ws[f"K{r_date}"].font = f_11_i
+    ws[f"K{r_date}"].alignment = align_c
+    ws.row_dimensions[r_date].height = 22
 
-    ws.merge_cells("K13:O14")
-    ws["K13"] = dv["chuc_danh_ky"]
-    ws["K13"].font = f_11_b
-    ws["K13"].alignment = align_c
+    ws.merge_cells(f"B{r_title_ky}:E{r_title_ky}")
+    ws[f"B{r_title_ky}"] = "NGƯỜI LẬP BIỂU"
+    ws[f"B{r_title_ky}"].font = f_11_b
+    ws[f"B{r_title_ky}"].alignment = align_c
 
-    ws.merge_cells("B19:E19")
-    ws["B19"] = du_lieu["nguoi_lap"]
-    ws["B19"].font = f_11_b
-    ws["B19"].alignment = align_c
+    ws.merge_cells(f"K{r_title_ky}:O{r_title_ky_end}")
+    ws[f"K{r_title_ky}"] = dv["chuc_danh_ky"]
+    ws[f"K{r_title_ky}"].font = f_11_b
+    ws[f"K{r_title_ky}"].alignment = align_c
 
-    ws.merge_cells("K19:O19")
-    ws["K19"] = du_lieu["pho_giam_doc"]
-    ws["K19"].font = f_11_b
-    ws["K19"].alignment = align_c
+    ws.merge_cells(f"B{r_name_ky}:E{r_name_ky}")
+    ws[f"B{r_name_ky}"] = du_lieu["nguoi_lap"]
+    ws[f"B{r_name_ky}"].font = f_11_b
+    ws[f"B{r_name_ky}"].alignment = align_c
+
+    ws.merge_cells(f"K{r_name_ky}:O{r_name_ky}")
+    ws[f"K{r_name_ky}"] = du_lieu["pho_giam_doc"]
+    ws[f"K{r_name_ky}"].font = f_11_b
+    ws[f"K{r_name_ky}"].alignment = align_c
 
     col_widths = {"A": 5, "B": 17, "C": 14, "D": 12, "E": 20, "F": 15, "G": 12, "H": 10, "I": 13, "J": 12, "K": 13, "L": 10, "M": 16, "N": 16, "O": 9}
     for col, width in col_widths.items():
@@ -487,6 +504,7 @@ def tao_mau_d11a_ht_bytes(du_lieu):
     wb.save(buf)
     buf.seek(0)
     return buf.getvalue()
+
 def tao_mau_c16_ts_bytes(du_lieu):
     wb = openpyxl.Workbook()
     ws = wb.active
@@ -637,104 +655,6 @@ def tao_mau_c16_ts_bytes(du_lieu):
 
     buf = io.BytesIO()
     wb.save(buf)
-    buf.seek(0)
-    return buf.getvalue()
-
-    main_table = doc.add_table(rows=2, cols=2)
-    main_table.alignment = WD_TABLE_ALIGNMENT.CENTER
-    main_table.autofit = False
-    ke_vien_bang(main_table)
-
-    main_table.columns[0].width = Mm(108)
-    main_table.columns[1].width = Mm(62)
-
-    cell_yk = main_table.cell(0, 1).merge(main_table.cell(1, 1))
-
-    cell_1 = main_table.cell(0, 0)
-    can_le_o(cell_1, top=100, bottom=100, left=130, right=130)
-
-    p1 = cell_1.paragraphs[0]
-    them_chu(p1, "1. Tóm tắt nội dung.", bold=True, size=13)
-
-    p2 = cell_1.add_paragraph()
-    p2.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    p2.paragraph_format.first_line_indent = Mm(8)
-    them_chu(p2, "Căn cứ vào hồ sơ tiếp nhận số: ", size=13)
-    them_chu(p2, f"{du_lieu['so_ho_so']}", bold=True, size=13)
-
-    if du_lieu["loai_ho_so"] == "BHYT":
-        them_chu(p2, f" {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']}. tham gia tại mã ({du_lieu['ma_diem_thu']}) về việc hoàn trả tiền BHYT HGĐ.", size=13)
-        p3 = cell_1.add_paragraph()
-        p3.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-        p3.paragraph_format.first_line_indent = Mm(8)
-        them_chu(p3, f"Sau khi đối chiếu hồ sơ tiếp nhận với dữ liệu quản lý trên phần mềm TST, {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']} hạn thẻ từ ngày {du_lieu['tu_thoi_gian']} đến ngày {du_lieu['den_thoi_gian']} trùng thời gian tham gia BHYT đối tượng khác tháng {du_lieu['thang_trung']}, số tháng hoàn trả là {du_lieu['so_thang_hoan_word']} tháng với số tiền là: {tien_so} đồng (Bằng chữ: ", size=13)
-        them_chu(p3, tien_chu, italic=True, size=13)
-        them_chu(p3, ").", size=13)
-    else:
-        them_chu(p2, f" {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']}. tham gia tại mã ({du_lieu['ma_diem_thu']}) về việc hoàn trả tiền BHXH tự nguyện.", size=13)
-        p3 = cell_1.add_paragraph()
-        p3.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-        p3.paragraph_format.first_line_indent = Mm(8)
-        them_chu(p3, f"Sau khi đối chiếu hồ sơ tiếp nhận với dữ liệu quản lý trên phần mềm TST, {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']} tham gia BHXH tự nguyện từ tháng {du_lieu['tu_thoi_gian']} đến tháng {du_lieu['den_thoi_gian']} ({du_lieu['phuong_thuc_dong']}) trùng thời gian tham gia BHXH của {du_lieu['doi_tuong_trung']} từ tháng {du_lieu['thang_trung']}, số tháng hoàn trả là {du_lieu['so_thang_hoan_word']} tháng với số tiền là {tien_so} đồng (Bằng chữ: ", size=13)
-        them_chu(p3, tien_chu, italic=True, size=13)
-        them_chu(p3, ").", size=13)
-
-    cell_2 = main_table.cell(1, 0)
-    can_le_o(cell_2, top=100, bottom=100, left=130, right=130)
-
-    p4 = cell_2.paragraphs[0]
-    them_chu(p4, "2. Đề xuất của Chuyên viên", bold=True, size=13)
-
-    p5 = cell_2.add_paragraph()
-    p5.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    p5.paragraph_format.first_line_indent = Mm(8)
-
-    if du_lieu["loai_ho_so"] == "BHYT":
-        them_chu(p5, f"Căn cứ quy định tại Điểm 6.1 Khoản 6 Điều 10, điểm 3.3 Khoản 3 Điều 43 văn bản hợp nhất 922/VBHN-BHXH ngày 05/04/2023 của Bảo hiểm xã hội Việt Nam ban hành Quy trình thu BHXH, BHYT, BHTN, BHTNLĐ-BNN; Thực hiện Công văn số 582/BHXH-QLTST ngày 08/05/2023 của BHXH tỉnh Phú Thọ về việc thực hiện hoàn trả và thu hồi kinh phí chi thù lao cho TCHTPTĐT; bộ phận quản lý Thu và phát triển người tham gia xác định {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']} đủ điều kiện hoàn trả tiền đóng BHYT hộ gia đình với số tiền là: {tien_so} đồng (Bằng chữ: ", size=13)
-        them_chu(p5, tien_chu, italic=True, size=13)
-        them_chu(p5, ").", size=13)
-
-        p6 = cell_2.add_paragraph()
-        p6.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-        p6.paragraph_format.first_line_indent = Mm(8)
-        p6.paragraph_format.space_before = Pt(4)
-        them_chu(p6, "Kính trình Ông Phó Giám đốc phê duyệt hoàn trả tiền đóng BHYT hộ gia đình cho người tham gia theo quy định./.", italic=True, size=13)
-    else:
-        them_chu(p5, "Căn cứ quy định tại Điểm e Khoản 2 Điều 2 Quyết định 366/QĐ-BHXH ngày 29/04/2026 của Bảo hiểm xã hội Việt Nam ban hành Quy trình thu BHXH, BHYT, BHTN, BHTNLĐ-BNN; Thực hiện Công văn số 582/BHXH-QLTST ngày 08/05/2023 của BHXH tỉnh Phú Thọ về việc thực hiện hoàn trả và thu hồi kinh phí chi thù lao cho TCHTPTNTG “Trường hợp người tham gia BHXH tự nguyện đã đóng theo phương thức đóng 03 tháng hoặc 06 tháng hoặc 12 tháng một lần hoặc đóng một lần cho nhiều năm về sau ... sẽ được hoàn trả một phần số tiền đã đóng trước đó”, kính đề nghị Ông Phó Giám đốc phê duyệt:", size=13)
-
-        p6 = cell_2.add_paragraph()
-        p6.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-        p6.paragraph_format.first_line_indent = Mm(8)
-        p6.paragraph_format.space_before = Pt(4)
-        them_chu(p6, f"Quyết định hoàn trả tiền BHXH tự nguyện cho {du_lieu['danh_xung']} {du_lieu['ho_ten']}, mã số BHXH {du_lieu['ma_so_bhxh']} với số tiền là: {tien_so} đồng (Bằng chữ: ", size=13)
-        them_chu(p6, tien_chu, italic=True, size=13)
-        them_chu(p6, ")", size=13)
-
-    p_cv = cell_2.add_paragraph()
-    p_cv.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_cv.paragraph_format.space_before = Pt(2)
-    p_cv.paragraph_format.space_after = Pt(55)
-    them_chu(p_cv, "Chuyên viên", bold=True, size=13)
-
-    p_ten_cv = cell_2.add_paragraph()
-    p_ten_cv.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    them_chu(p_ten_cv, du_lieu["nguoi_lap"], bold=True, size=13)
-
-    can_le_o(cell_yk, top=100, bottom=100, left=110, right=110)
-
-    p_yk = cell_yk.paragraphs[0]
-    p_yk.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    them_chu(p_yk, "3. Ý kiến của Phó Giám đốc", bold=True, size=13)
-
-    for _ in range(8):
-        cell_yk.add_paragraph()
-
-    p_ky = cell_yk.add_paragraph()
-    p_ky.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    them_chu(p_ky, du_lieu["pho_giam_doc"], bold=True, size=13)
-
-    buf = io.BytesIO()
-    doc.save(buf)
     buf.seek(0)
     return buf.getvalue()
 
