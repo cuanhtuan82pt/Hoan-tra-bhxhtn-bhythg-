@@ -849,7 +849,7 @@ with st.form("form_hoan_tra"):
                 row_data.get("So_tien_hoan", 421200 if is_bhyt else 3872000)
             ),
         )
-   so_thang_giam_d11 = m3.number_input(
+     so_thang_giam_d11 = m3.number_input(
             "Số tháng giảm (D11a-HT)",
             min_value=1,
             max_value=60,
