@@ -746,7 +746,7 @@ if uploaded_file is not None:
 
         if not df_loc.empty:
             row_data = df_loc.iloc[0].to_dict()
-                   def to_num(val, is_float=False):
+        def to_num(val, is_float=False):
           if pd.isna(val) or str(val).strip() == "":
             return 0.0 if is_float else 0
           if isinstance(val, (int, float)):
