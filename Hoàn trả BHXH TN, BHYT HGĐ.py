@@ -786,11 +786,6 @@ if uploaded_file is not None:
               "so_tai_khoan": str(r.get("So_tai_khoan", "")).strip(),
               "ten_ngan_hang": str(r.get("Ten_ngan_hang", "")).strip(),
           })
-
-                })
-
-
-
 with st.form("form_hoan_tra"):
     st.subheader("1. Thông tin chung & Người tham gia")
     c1, c2, c3, c4 = st.columns(4)
