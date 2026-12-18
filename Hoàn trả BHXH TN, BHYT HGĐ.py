@@ -871,7 +871,6 @@ with st.form("form_hoan_tra"):
             ),
         )
 
-
     d1, d2, d3, d4 = st.columns(4)
     tu_thang_bao_cao = d1.text_input("Từ tháng (D11a-HT)", value="7/2026" if is_bhyt else "11/2026")
     den_thang_bao_cao = d2.text_input("Đến tháng (D11a-HT)", value="12/2026")
