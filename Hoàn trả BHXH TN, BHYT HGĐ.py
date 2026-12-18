@@ -833,7 +833,7 @@ with st.form("form_hoan_tra"):
         doi_tuong_trung = ""
     st.subheader("3. Số tiền, Thù lao (D11a-HT) & Tài khoản nhận (C16-TS)")
     m1, m2, m3, m4 = st.columns(4)
-           muc_dong = m1.number_input(
+    muc_dong = m1.number_input(
             "Mức đóng (đồng)",
             min_value=0,
             step=1000,
@@ -841,7 +841,7 @@ with st.form("form_hoan_tra"):
                 row_data.get("Muc_dong", 1010880 if is_bhyt else 2500000)
             ),
         )
-        so_tien_hoan = m2.number_input(
+    so_tien_hoan = m2.number_input(
             "Số tiền hoàn trả (đồng)",
             min_value=0,
             step=1000,
@@ -849,7 +849,7 @@ with st.form("form_hoan_tra"):
                 row_data.get("So_tien_hoan", 421200 if is_bhyt else 3872000)
             ),
         )
-        so_thang_giam_d11 = m3.number_input(
+   so_thang_giam_d11 = m3.number_input(
             "Số tháng giảm (D11a-HT)",
             min_value=1,
             max_value=60,
@@ -860,7 +860,7 @@ with st.form("form_hoan_tra"):
                 ),
             ),
         )
-        ty_le_thu_lao = m4.number_input(
+   ty_le_thu_lao = m4.number_input(
             "Tỷ lệ % thù lao thu hồi",
             min_value=0.0,
             max_value=100.0,
