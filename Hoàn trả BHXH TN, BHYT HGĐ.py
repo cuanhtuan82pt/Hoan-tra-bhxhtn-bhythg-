@@ -829,7 +829,7 @@ with st.form("form_hoan_tra"):
         )
         doi_tuong_trung = b2.text_input("Đối tượng tham gia trùng", value="đối tượng tham gia BHXH bắt buộc")
     else:
-               phuong_thuc_dong = ""
+        phuong_thuc_dong = ""
         doi_tuong_trung = ""
     st.subheader("3. Số tiền, Thù lao (D11a-HT) & Tài khoản nhận (C16-TS)")
     m1, m2, m3, m4 = st.columns(4)
