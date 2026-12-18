@@ -829,58 +829,15 @@ with st.form("form_hoan_tra"):
         )
         doi_tuong_trung = b2.text_input("Đối tượng tham gia trùng", value="đối tượng tham gia BHXH bắt buộc")
     else:
-        phuong_thuc_dong = ""
+               phuong_thuc_dong = ""
         doi_tuong_trung = ""
-    def to_num(val, is_float=False):
-      if pd.isna(val) or str(val).strip() == "":
-        return 0.0 if is_float else 0
-      if isinstance(val, (int, float)):
-        return float(val) if is_float else int(round(val))
-      s = str(val).strip().replace(",", "").replace(".", "")
-      try:
-        return float(s) if is_float else int(s)
-      except ValueError:
-        return 0.0 if is_float else 0
+    st.subheader("3. Số tiền, Thù lao (D11a-HT) & Tài khoản nhận (C16-TS)")
+    m1, m2, m3, m4 = st.columns(4)
+    muc_dong = m1.number_input("Mức đóng (đồng)", min_value=0, step=1000, value=int(float(str(row_data.get("Muc_dong", 1010880 if is_bhyt else 2500000)).replace(",", "").replace(".", "").strip() or 0)))
+    so_tien_hoan = m2.number_input("Số tiền hoàn trả (đồng)", min_value=0, step=1000, value=int(float(str(row_data.get("So_tien_hoan", 421200 if is_bhyt else 3872000)).replace(",", "").replace(".", "").strip() or 0)))
+    so_thang_giam_d11 = m3.number_input("Số tháng giảm (D11a-HT)", min_value=1, max_value=60, value=max(1, int(float(str(row_data.get("So_thang_giam_D11", 7 if is_bhyt else 8)).replace(",", "").replace(".", "").strip() or 1))))
+    ty_le_thu_lao = m4.number_input("Tỷ lệ % thù lao thu hồi", min_value=0.0, max_value=100.0, step=0.1, value=float(str(row_data.get("Ty_le_thu_lao", 9.8 if is_bhyt else 19.0)).replace(",", ".").strip() or 0.0))
 
-   st.subheader("3. Số tiền, Thù lao (D11a-HT) & Tài khoản nhận (C16-TS)")
-   m1, m2, m3, m4 = st.columns(4)
-    muc_dong = m1.number_input(
-            "Mức đóng (đồng)",
-            min_value=0,
-            step=1000,
-            value=to_num(
-                row_data.get("Muc_dong", 1010880 if is_bhyt else 2500000)
-            ),
-        )
-    so_tien_hoan = m2.number_input(
-            "Số tiền hoàn trả (đồng)",
-            min_value=0,
-            step=1000,
-            value=to_num(
-                row_data.get("So_tien_hoan", 421200 if is_bhyt else 3872000)
-            ),
-        )
-    so_thang_giam_d11 = m3.number_input(
-            "Số tháng giảm (D11a-HT)",
-            min_value=1,
-            max_value=60,
-            value=max(
-                1,
-                to_num(
-                    row_data.get("So_thang_giam_D11", 7 if is_bhyt else 8)
-                ),
-            ),
-        )
-    ty_le_thu_lao = m4.number_input(
-            "Tỷ lệ % thù lao thu hồi",
-            min_value=0.0,
-            max_value=100.0,
-            step=0.1,
-            value=to_num(
-                row_data.get("Ty_le_thu_lao", 9.8 if is_bhyt else 19.0),
-                is_float=True,
-            ),
-        )
 
     d1, d2, d3, d4 = st.columns(4)
     tu_thang_bao_cao = d1.text_input("Từ tháng (D11a-HT)", value="7/2026" if is_bhyt else "11/2026")
