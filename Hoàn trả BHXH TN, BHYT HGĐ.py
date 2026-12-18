@@ -831,7 +831,18 @@ with st.form("form_hoan_tra"):
     else:
         phuong_thuc_dong = ""
         doi_tuong_trung = ""
-    st.subheader("3. Số tiền, Thù lao (D11a-HT) & Tài khoản nhận (C16-TS)")
+    def to_num(val, is_float=False):
+      if pd.isna(val) or str(val).strip() == "":
+        return 0.0 if is_float else 0
+      if isinstance(val, (int, float)):
+        return float(val) if is_float else int(round(val))
+      s = str(val).strip().replace(",", "").replace(".", "")
+      try:
+        return float(s) if is_float else int(s)
+      except ValueError:
+        return 0.0 if is_float else 0
+
+     st.subheader("3. Số tiền, Thù lao (D11a-HT) & Tài khoản nhận (C16-TS)")
     m1, m2, m3, m4 = st.columns(4)
     muc_dong = m1.number_input(
             "Mức đóng (đồng)",
