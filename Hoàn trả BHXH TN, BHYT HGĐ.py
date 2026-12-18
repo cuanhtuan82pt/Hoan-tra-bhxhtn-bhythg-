@@ -746,27 +746,47 @@ if uploaded_file is not None:
 
         if not df_loc.empty:
             row_data = df_loc.iloc[0].to_dict()
-            for _, r in df_loc.iterrows():
-                ds_nguoi_chon.append({
-                    "ho_ten": str(r.get("Ho_ten", "")).strip(),
-                    "danh_xung": str(r.get("Danh_xung", "ông" if is_bhyt else "bà")).strip().lower(),
-                    "ma_so_bhxh": str(r.get("Ma_so_BHXH", "")).strip(),
-                    "so_ho_so": str(r.get("So_ho_so", "")).strip(),
-                    "ma_diem_thu": str(r.get("Ma_diem_thu", "")).strip(),
-                    "tu_thoi_gian": str(r.get("Tu_thoi_gian", "")).strip(),
-                    "den_thoi_gian": str(r.get("Den_thoi_gian", "")).strip(),
-                    "thang_trung": str(r.get("Thang_trung", "")).strip(),
-                    "so_thang_hoan_so": int(r.get("So_thang_hoan", 0)),
-                    "so_thang_hoan_word": f"{int(r.get('So_thang_hoan', 0)):02d}",
-                    "muc_dong": int(r.get("Muc_dong", 0)),
-                    "so_tien_hoan": int(r.get("So_tien_hoan", 0)),
-                    "so_thang_giam_d11": int(r.get("So_thang_giam_D11", 0)),
-                    "ty_le_thu_lao": float(r.get("Ty_le_thu_lao", 0)),
-                    "dot_phat_sinh": str(r.get("Dot_phat_sinh", "")).strip(),
-                    "dot_giam": str(r.get("Dot_giam", "")).strip(),
-                    "nguoi_thu_huong": str(r.get("Nguoi_thu_huong", r.get("Ho_ten", ""))).strip(),
-                    "so_tai_khoan": str(r.get("So_tai_khoan", "")).strip(),
-                    "ten_ngan_hang": str(r.get("Ten_ngan_hang", "")).strip(),
+                   def to_num(val, is_float=False):
+          if pd.isna(val) or str(val).strip() == "":
+            return 0.0 if is_float else 0
+          if isinstance(val, (int, float)):
+            return float(val) if is_float else int(round(val))
+          s = str(val).strip().replace(",", "").replace(".", "")
+          try:
+            return float(s) if is_float else int(s)
+          except ValueError:
+            return 0.0 if is_float else 0
+
+        for _, r in df_loc.iterrows():
+          st_hoan = to_num(r.get("So_thang_hoan", 0))
+          ds_nguoi_chon.append({
+              "ho_ten": str(r.get("Ho_ten", "")).strip(),
+              "danh_xung": (
+                  str(r.get("Danh_xung", "ông" if is_bhyt else "bà"))
+                  .strip()
+                  .lower()
+              ),
+              "ma_so_bhxh": str(r.get("Ma_so_BHXH", "")).strip(),
+              "so_ho_so": str(r.get("So_ho_so", "")).strip(),
+              "ma_diem_thu": str(r.get("Ma_diem_thu", "")).strip(),
+              "tu_thoi_gian": str(r.get("Tu_thoi_gian", "")).strip(),
+              "den_thoi_gian": str(r.get("Den_thoi_gian", "")).strip(),
+              "thang_trung": str(r.get("Thang_trung", "")).strip(),
+              "so_thang_hoan_so": st_hoan,
+              "so_thang_hoan_word": f"{st_hoan:02d}",
+              "muc_dong": to_num(r.get("Muc_dong", 0)),
+              "so_tien_hoan": to_num(r.get("So_tien_hoan", 0)),
+              "so_thang_giam_d11": to_num(r.get("So_thang_giam_D11", 0)),
+              "ty_le_thu_lao": to_num(r.get("Ty_le_thu_lao", 0), is_float=True),
+              "dot_phat_sinh": str(r.get("Dot_phat_sinh", "")).strip(),
+              "dot_giam": str(r.get("Dot_giam", "")).strip(),
+              "nguoi_thu_huong": str(
+                  r.get("Nguoi_thu_huong", r.get("Ho_ten", ""))
+              ).strip(),
+              "so_tai_khoan": str(r.get("So_tai_khoan", "")).strip(),
+              "ten_ngan_hang": str(r.get("Ten_ngan_hang", "")).strip(),
+          })
+
                 })
 
 
